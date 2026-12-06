@@ -65,6 +65,31 @@
   border-color: var(--brand-teal);
 }
 
+.login__field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.login__forgot {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brand-teal);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.login__forgot:hover {
+  text-decoration: underline;
+}
+
+.login__hint {
+  color: #9a9fae;
+  font-size: 13px;
+  margin: 0;
+}
+
 .login__error {
   color: #ff6b6b;
   font-size: 13px;

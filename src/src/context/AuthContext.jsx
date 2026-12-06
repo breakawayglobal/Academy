@@ -50,6 +50,11 @@ export function AuthProvider({ children }) {
         password,
         options: { emailRedirectTo: `${window.location.origin}/login` },
       }),
+    requestPasswordReset: (email) =>
+      supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      }),
+    updatePassword: (password) => supabase.auth.updateUser({ password }),
     signOut: () => supabase.auth.signOut(),
   };
 
