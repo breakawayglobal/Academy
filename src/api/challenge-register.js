@@ -1,4 +1,5 @@
 import { db, cleanText } from './_lib/challenge.js';
+import { sendWelcomeEmail } from './_lib/welcome-email.js';
 
 // Free opt-in for the $500 → $5,000 Challenge (breakaway.info/challenge/join).
 // Saves name, email and phone; the page then sends the person to Telegram.
@@ -40,7 +41,10 @@ export default async function handler(req, res) {
     return;
   }
 
+  let isNew = false;
   try {
+    const { data: existing } = await db(`challenge_members?select=id&email=eq.${encodeURIComponent(email)}&limit=1`);
+    isNew = !existing || existing.length === 0;
     // Signing up again with the same email refreshes name/phone only; the
     // admin's status and notes are left alone.
     await db('challenge_members?on_conflict=email', {
@@ -53,5 +57,8 @@ export default async function handler(req, res) {
     res.status(500).json({ ok: false, error: 'Could not save your sign-up. Please try again.' });
     return;
   }
+  // Only first-time sign-ups get the welcome email, so re-submitting the
+  // form doesn't send it twice.
+  if (isNew) await sendWelcomeEmail({ name, email });
   res.status(200).json({ ok: true });
 }
