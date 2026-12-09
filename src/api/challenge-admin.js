@@ -3,7 +3,8 @@ import { db, requireAdmin, cleanText } from './_lib/challenge.js';
 // Backoffice API for breakaway.info/backoffice. Every call needs a Supabase
 // access token from a Breakaway Academy login listed in challenge_admins.
 //
-// GET                              → { admin, members, progress }
+// GET                              → { admin, members, progress, classRegistrations }
+// POST { action: 'class-delete', id }
 // POST { action: 'update', id, status?, notes? }
 // POST { action: 'delete', id }
 // POST { action: 'progress', balance, note?, recorded_on? }
@@ -22,11 +23,15 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const [members, progress] = await Promise.all([
+      const [members, progress, classRegs] = await Promise.all([
         db('challenge_members?select=*&order=created_at.desc&limit=5000'),
         db('challenge_progress?select=*&order=recorded_on.desc,created_at.desc&limit=500'),
+        // Trading Introduction Class sign-ups (breakaway.info/events).
+        db('class_registrations?select=*&order=created_at.desc&limit=5000').catch(() => ({ data: [] })),
       ]);
-      res.status(200).json({ admin, members: members.data, progress: progress.data });
+      res.status(200).json({
+        admin, members: members.data, progress: progress.data, classRegistrations: classRegs.data,
+      });
       return;
     }
     if (req.method !== 'POST') {
@@ -49,6 +54,11 @@ export default async function handler(req, res) {
     }
     if (body.action === 'delete' && id) {
       await db(`challenge_members?id=eq.${id}`, { method: 'DELETE' });
+      res.status(200).json({ ok: true });
+      return;
+    }
+    if (body.action === 'class-delete' && id) {
+      await db(`class_registrations?id=eq.${id}`, { method: 'DELETE' });
       res.status(200).json({ ok: true });
       return;
     }

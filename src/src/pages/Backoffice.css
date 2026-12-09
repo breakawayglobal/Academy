@@ -114,3 +114,15 @@
   .bo-top__right .bo-btn { padding: 0 10px; }
   .bo-entry > * { flex: 1 1 100%; }
 }
+
+/* Section tabs (Challenge / Trading Intro Class) */
+.bo-tabs { max-width: 1240px; margin: 0 auto; padding: 20px 24px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.bo-tab {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+  background: #171a24; border: 1px solid #262b3a; color: #9a9fae; font: 600 14px inherit; font-family: inherit; cursor: pointer;
+}
+.bo-tab:hover { color: #f4f5f7; border-color: var(--brand-teal); }
+.bo-tab.is-active { color: #fff; background: var(--brand-gradient); border-color: transparent; }
+.bo-tab__count { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(0,0,0,.25); }
+.bo-stats.bo-stats--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .bo-stats.bo-stats--3 { grid-template-columns: 1fr 1fr; } }

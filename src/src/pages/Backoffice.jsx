@@ -26,10 +26,91 @@ const waLink = (phone) => {
   return digits ? `https://wa.me/${digits}` : null;
 };
 
-function toCsv(rows) {
-  const cols = ['name', 'email', 'phone', 'status', 'notes', 'created_at'];
+function toCsv(rows, cols = ['name', 'email', 'phone', 'status', 'notes', 'created_at']) {
   const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
+}
+
+// Sign-ups for the 2-Day Online Trading Introduction Class (breakaway.info/events).
+function ClassTab({ regs, onDelete, onRefresh }) {
+  const [query, setQuery] = useState('');
+  const stats = useMemo(() => {
+    const today = dayKey(Date.now());
+    const weekAgo = Date.now() - 7 * 864e5;
+    return {
+      total: regs.length,
+      today: regs.filter((r) => dayKey(r.created_at) === today).length,
+      week: regs.filter((r) => new Date(r.created_at).getTime() >= weekAgo).length,
+    };
+  }, [regs]);
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return regs.filter((r) => !q || [r.name, r.email, r.phone].some((v) => (v || '').toLowerCase().includes(q)));
+  }, [regs, query]);
+
+  function exportClassCsv() {
+    const blob = new Blob([toCsv(filtered, ['name', 'email', 'phone', 'created_at'])], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `trading-class-signups-${dayKey(Date.now())}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  return (
+    <>
+      <section className="bo-stats bo-stats--3">
+        <div className="bo-card bo-stat"><span>Seats reserved</span><b>{stats.total}</b></div>
+        <div className="bo-card bo-stat"><span>Today</span><b>{stats.today}</b></div>
+        <div className="bo-card bo-stat"><span>Last 7 days</span><b>{stats.week}</b></div>
+      </section>
+
+      <section className="bo-card bo-section">
+        <div className="bo-section__head">
+          <div>
+            <h2>Trading Introduction Class</h2>
+            <span className="bo-muted">Thu Dec 17 &amp; Fri Dec 18 · 7–9 PM AST</span>
+          </div>
+          <div className="bo-tools">
+            <input className="bo-input" placeholder="Search name, email or phone" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <button className="bo-btn" onClick={exportClassCsv} disabled={!filtered.length}>Export CSV</button>
+            <button className="bo-btn bo-btn--ghost" onClick={onRefresh}>Refresh</button>
+          </div>
+        </div>
+
+        {filtered.length === 0 ? (
+          <p className="bo-empty">{regs.length ? 'No sign-ups match your search.' : 'No sign-ups yet. They appear here as soon as someone reserves a seat at breakaway.info/events.'}</p>
+        ) : (
+          <div className="bo-table-wrap">
+            <table className="bo-table">
+              <thead>
+                <tr><th>Name</th><th>Contact</th><th>Registered</th><th /></tr>
+              </thead>
+              <tbody>
+                {filtered.map((r) => (
+                  <tr key={r.id}>
+                    <td data-label="Name"><b>{r.name}</b></td>
+                    <td data-label="Contact">
+                      <a href={`mailto:${r.email}`}>{r.email}</a>
+                      <div className="bo-phone">
+                        <a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}>{r.phone}</a>
+                        {waLink(r.phone) && <a className="bo-wa" href={waLink(r.phone)} target="_blank" rel="noopener">WhatsApp</a>}
+                      </div>
+                    </td>
+                    <td data-label="Registered" className="bo-nowrap">{fmtDate(r.created_at)}</td>
+                    <td>
+                      <button className="bo-icon" title="Delete" aria-label={`Delete ${r.name}`} onClick={() => onDelete(r)}>✕</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="bo-muted bo-foot">Showing {filtered.length} of {regs.length}</p>
+      </section>
+    </>
+  );
 }
 
 function SignIn() {
@@ -72,7 +153,8 @@ function SignIn() {
 
 export default function Backoffice() {
   const { session, loading, signOut } = useAuth();
-  const [state, setState] = useState({ status: 'idle', error: '', admin: '', members: [], progress: [] });
+  const [state, setState] = useState({ status: 'idle', error: '', admin: '', members: [], progress: [], classRegs: [] });
+  const [tab, setTab] = useState(() => (new URLSearchParams(window.location.search).get('tab') === 'class' ? 'class' : 'challenge'));
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [entry, setEntry] = useState({ balance: '', recorded_on: new Date().toISOString().slice(0, 10), note: '' });
@@ -103,7 +185,10 @@ export default function Backoffice() {
     try {
       const data = await api('GET');
       if (!Array.isArray(data.members)) throw new Error('The backoffice API is not reachable.');
-      setState({ status: 'ready', error: '', admin: data.admin, members: data.members, progress: data.progress || [] });
+      setState({
+        status: 'ready', error: '', admin: data.admin, members: data.members,
+        progress: data.progress || [], classRegs: data.classRegistrations || [],
+      });
     } catch (err) {
       setState((s) => ({ ...s, status: err.status === 403 ? 'forbidden' : 'error', error: err.message }));
     }
@@ -192,6 +277,25 @@ export default function Backoffice() {
     }
   }
 
+  async function deleteClassReg(r) {
+    if (!window.confirm(`Delete ${r.name} (${r.email}) from the class list? This can't be undone.`)) return;
+    try {
+      await api('POST', { action: 'class-delete', id: r.id });
+      setState((s) => ({ ...s, classRegs: s.classRegs.filter((x) => x.id !== r.id) }));
+      setToast('Deleted');
+    } catch (err) {
+      setToast(err.message);
+    }
+  }
+
+  function switchTab(next) {
+    setTab(next);
+    const url = new URL(window.location.href);
+    if (next === 'class') url.searchParams.set('tab', 'class');
+    else url.searchParams.delete('tab');
+    window.history.replaceState(null, '', url);
+  }
+
   function exportCsv() {
     const blob = new Blob([toCsv(filtered)], { type: 'text/csv' });
     const a = document.createElement('a');
@@ -224,11 +328,11 @@ export default function Backoffice() {
           <img src={logo} alt="" />
           <div>
             <b>Breakaway Academy</b>
-            <span>$500 → $5,000 Challenge · Backoffice</span>
+            <span>Breakaway Academy · Backoffice</span>
           </div>
         </div>
         <div className="bo-top__right">
-          <a className="bo-btn bo-btn--ghost" href="/challenge" target="_blank" rel="noopener">View page ↗</a>
+          <a className="bo-btn bo-btn--ghost" href={tab === 'class' ? '/events' : '/challenge'} target="_blank" rel="noopener">View page ↗</a>
           <span className="bo-muted bo-hide-sm">{state.admin}</span>
           <button className="bo-btn bo-btn--ghost" onClick={signOut}>Sign out</button>
         </div>
@@ -242,6 +346,23 @@ export default function Backoffice() {
       )}
 
       {state.status === 'ready' && (
+        <nav className="bo-tabs" aria-label="Backoffice sections">
+          <button className={`bo-tab${tab === 'challenge' ? ' is-active' : ''}`} onClick={() => switchTab('challenge')}>
+            $500 → $5,000 Challenge <span className="bo-tab__count">{members.length}</span>
+          </button>
+          <button className={`bo-tab${tab === 'class' ? ' is-active' : ''}`} onClick={() => switchTab('class')}>
+            Trading Intro Class <span className="bo-tab__count">{state.classRegs.length}</span>
+          </button>
+        </nav>
+      )}
+
+      {state.status === 'ready' && tab === 'class' && (
+        <main className="bo-main">
+          <ClassTab regs={state.classRegs} onDelete={deleteClassReg} onRefresh={load} />
+        </main>
+      )}
+
+      {state.status === 'ready' && tab === 'challenge' && (
         <main className="bo-main">
           <section className="bo-stats">
             <div className="bo-card bo-stat"><span>Total sign-ups</span><b>{stats.total}</b></div>
