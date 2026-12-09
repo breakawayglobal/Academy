@@ -1,5 +1,6 @@
 import { db, cleanText } from './_lib/challenge.js';
 import { sendClassConfirmation } from './_lib/class-email.js';
+import { scheduleClassSequence } from './_lib/class-sequence.js';
 
 // Free seat reservation for the 2-Day Online Trading Introduction Class
 // (breakaway.info/events/join). Saves name, email and phone and emails the
@@ -60,6 +61,10 @@ export default async function handler(req, res) {
     return;
   }
   // Registering twice with the same email doesn't send a second email.
-  if (isNew) await sendClassConfirmation({ name, email });
+  // New sign-ups also get the follow-up and event-day reminders scheduled.
+  if (isNew) {
+    await sendClassConfirmation({ name, email });
+    await scheduleClassSequence({ name, email });
+  }
   res.status(200).json({ ok: true });
 }
