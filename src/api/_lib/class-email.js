@@ -10,8 +10,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'trader';
 
 const SESSIONS = [
-  ['DAY 1', 'Thursday, December 17', 'The #1 mistake that keeps most traders broke & market basics'],
-  ['DAY 2', 'Friday, December 18', 'Risk management, your trading plan & getting started'],
+  ['DAY 1', 'Thursday, December 17', 'The #1 mistake that keeps most traders broke & how Gold and the Nasdaq move'],
+  ['DAY 2', 'Friday, December 18', 'Risk management, your trading plan & planning a Gold and a Nasdaq trade'],
 ];
 
 function html(name) {
@@ -22,14 +22,26 @@ function html(name) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>${esc(SUBJECT)}</title></head>
 <body style="margin:0;padding:0;background:#04070d;">
-<div style="display:none;max-height:0;overflow:hidden;">Your free seat is reserved. Dec 17 &amp; 18, 7–9 PM AST. Save the dates.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Your free seat is reserved. Learn to trade Gold &amp; the Nasdaq — Dec 17 &amp; 18, 7–9 PM AST.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#04070d;"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Helvetica,Arial,sans-serif;color:#f4f7fb;">
 <tr><td align="center" style="padding:0 0 28px;"><img src="https://breakaway.info/assets/images/challenge/breakaway-academy-logo.png" width="150" alt="Breakaway Academy" style="display:block;width:150px;height:auto;border:0;"></td></tr>
 <tr><td style="background:#0b111c;border:1px solid #1d2a3c;border-radius:18px;padding:36px 32px;">
 <p style="margin:0 0 6px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:3px;color:#22f08a;">FREE 2-DAY LIVE ONLINE CLASS</p>
 <h1 style="margin:0 0 22px;font-size:30px;line-height:1.15;font-weight:700;color:#f4f7fb;">You're in, ${esc(firstName(name))}! Your seat is reserved.</h1>
-<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#c9d2df;">Thanks for registering for the <strong style="color:#f4f7fb;">2-Day Online Trading Introduction Class</strong>. Over two live evenings you'll discover the <strong style="color:#f4f7fb;">#1 mistake that keeps most traders broke</strong>, how the markets really work and how to start with a plan.</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#c9d2df;">Thanks for registering for the <strong style="color:#f4f7fb;">2-Day Online Trading Introduction Class</strong>. Over two live evenings you'll discover the <strong style="color:#f4f7fb;">#1 mistake that keeps most traders broke</strong>, learn how to trade <strong style="color:#f5c451;">Gold</strong> and the <strong style="color:#4fb6ff;">Nasdaq</strong>, and leave with a plan.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 4px;"><tr>
+<td width="50%" valign="top" style="padding:0 6px 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #5c4a1c;border-radius:12px;background:#17130a;"><tr><td style="padding:16px;">
+<p style="margin:0;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;color:#f5c451;">XAU/USD</p>
+<p style="margin:4px 0 6px;font-size:19px;font-weight:700;color:#f5c451;">🥇 Gold</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#c9d2df;">What moves the gold price, the best times to trade it and how to size your position.</p>
+</td></tr></table></td>
+<td width="50%" valign="top" style="padding:0 0 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1d4466;border-radius:12px;background:#0a1420;"><tr><td style="padding:16px;">
+<p style="margin:0;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;color:#4fb6ff;">NAS100</p>
+<p style="margin:4px 0 6px;font-size:19px;font-weight:700;color:#4fb6ff;">📈 Nasdaq</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#c9d2df;">The top US tech stocks in one market: timing the open, news and planning a trade.</p>
+</td></tr></table></td>
+</tr></table>
 <p style="margin:22px 0 12px;font-size:16px;font-weight:700;color:#f4f7fb;">Save the dates</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${rows}
@@ -53,11 +65,11 @@ ${rows}
 function text(name) {
   return `You're in, ${firstName(name)}! Your seat is reserved.
 
-Thanks for registering for the 2-Day Online Trading Introduction Class. Over two live evenings you'll discover the #1 mistake that keeps most traders broke, how the markets really work and how to start with a plan.
+Thanks for registering for the 2-Day Online Trading Introduction Class. Over two live evenings you'll discover the #1 mistake that keeps most traders broke, learn how to trade Gold (XAU/USD) and the Nasdaq (NAS100), and leave with a plan.
 
 SAVE THE DATES (7:00 – 9:00 PM AST, Curaçao / Atlantic time)
-- Day 1: Thursday, December 17 — The #1 mistake & market basics
-- Day 2: Friday, December 18 — Risk management, your trading plan & getting started
+- Day 1: Thursday, December 17 — The #1 mistake & how Gold and the Nasdaq move
+- Day 2: Friday, December 18 — Risk management, your trading plan & planning a Gold and a Nasdaq trade
 (6:00 – 8:00 PM in Jamaica)
 
 Add both dates to your calendar: ${WELCOME_URL}
