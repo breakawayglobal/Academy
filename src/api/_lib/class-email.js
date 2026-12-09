@@ -4,6 +4,7 @@
 const TELEGRAM_URL = 'https://t.me/+gCOwBaAsqzAzMzMy';
 const CLASS_URL = 'https://breakaway.info/events';
 const WELCOME_URL = 'https://breakaway.info/events/welcome';
+const VIP_URL = 'https://www.paypal.com/ncp/payment/WFE6Z6X6TJ6UY';
 const SUBJECT = "You're in: 2-Day Online Trading Introduction Class (Dec 17 & 18)";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,6 +57,15 @@ ${rows}
 <p style="margin:28px 0 0;font-size:16px;line-height:1.6;color:#c9d2df;">Bring your questions — there's a live Q&amp;A on Day 2. Know someone who wants to learn to trade? Forward them this link: <a href="${CLASS_URL}" style="color:#22f08a;">breakaway.info/events</a></p>
 <p style="margin:18px 0 0;font-size:16px;line-height:1.6;color:#f4f7fb;">See you on the 17th,<br><strong>The Breakaway Academy team</strong></p>
 </td></tr>
+<tr><td style="padding:18px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #6b5420;border-radius:14px;background:#17130a;"><tr><td style="padding:20px 22px;">
+<p style="margin:0 0 6px;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;color:#f5c451;">P.S. · UPGRADE TO VIP</p>
+<p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#f4f7fb;">Want personal help? Go VIP for <span style="color:#f5c451;">$97</span>.</p>
+<p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#c9d2df;">Get an extra 1-hour VIP session with your host, your own personal trading plan and help setting up your broker account.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#f5c451;">
+<a href="${VIP_URL}" style="display:block;padding:12px 20px;font-size:15px;font-weight:700;color:#2a1c02;text-decoration:none;border-radius:10px;">Get VIP — $97 →</a></td></tr></table>
+</td></tr></table>
+</td></tr>
 <tr><td style="padding:22px 8px 0;">
 <p style="margin:0;font-size:12px;line-height:1.5;color:#5d6b80;">This class is educational. Nothing in it or in this email is financial advice. Trading involves risk and you can lose some or all of your money; results are not guaranteed.</p>
 <p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#5d6b80;">You're getting this email because you registered at <a href="${CLASS_URL}" style="color:#8d9bb0;">breakaway.info/events</a>. Don't want these emails? Just reply "unsubscribe".</p>
@@ -79,6 +89,9 @@ The class is live online. We'll email you the class link before we start and sha
 
 See you on the 17th,
 The Breakaway Academy team
+
+P.S. Want personal help? Go VIP for $97: an extra 1-hour VIP session with your host, your own personal trading plan and help setting up your broker account.
+Get VIP: ${VIP_URL}
 
 This class is educational and not financial advice. Trading involves risk and you can lose some or all of your money.
 You registered at ${CLASS_URL}. Reply "unsubscribe" to stop these emails.`;
