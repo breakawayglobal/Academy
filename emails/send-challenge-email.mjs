@@ -2,6 +2,7 @@
 //
 //   node emails/send-challenge-email.mjs --test someone@example.com   # one test email
 //   node emails/send-challenge-email.mjs --all                         # every enrollee (asks to confirm)
+//   add --campaign fund-account to send another email (default week-1)
 //   add --at 2026-12-07T11:00:00Z to schedule delivery in Resend instead of sending now
 //
 // Needs in src/.env.local: VITE_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
@@ -22,11 +23,20 @@ if (existsSync(envFile)) {
   }
 }
 
-const SUBJECT = "Day one is here. Join us in Telegram 🚀";
-const TEMPLATE = join(root, "emails/challenge-week-1.html");
-const LOG = join(root, "emails/sent-challenge-week-1.log");
-
 const args = process.argv.slice(2);
+
+// Pick the email with --campaign <name> (default week-1). Each campaign keeps
+// its own log, so re-running never sends the same email to someone twice.
+const CAMPAIGNS = {
+  "week-1": { subject: "Day one is here. Join us in Telegram 🚀", template: "challenge-week-1.html" },
+  "fund-account": { subject: "Your dream is one decision away", template: "challenge-fund-account.html" },
+};
+const campaignName = args.includes("--campaign") ? args[args.indexOf("--campaign") + 1] : "week-1";
+if (!CAMPAIGNS[campaignName]) { console.error(`Unknown --campaign. Use: ${Object.keys(CAMPAIGNS).join(", ")}`); process.exit(1); }
+const SUBJECT = CAMPAIGNS[campaignName].subject;
+const TEMPLATE = join(root, "emails", CAMPAIGNS[campaignName].template);
+const LOG = join(root, `emails/sent-challenge-${campaignName}.log`);
+
 const testTo = args[args.indexOf("--test") + 1];
 const sendAll = args.includes("--all");
 const at = args.includes("--at") ? args[args.indexOf("--at") + 1] : null;
@@ -42,7 +52,29 @@ for (const k of ["RESEND_API_KEY", "RESEND_FROM", ...(sendAll ? ["VITE_SUPABASE_
 const html = readFileSync(TEMPLATE, "utf8");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const firstName = (name) => (String(name || "").trim().split(/\s+/)[0] || "trader");
-const textVersion = (name) => `Day one is here, ${firstName(name)}. Let's get going.
+const fundAccountText = (name) => `Hi ${firstName(name)}, your dream is one decision away.
+
+The $500 → $5,000 Challenge is live, and the group is already trading together in Telegram.
+
+Every great result starts with a single decision. Right now, your dream is only one decision away. That decision is to fund your account and get going.
+
+You don't need thousands to start. You can begin with as little as $100 USD. What matters most is that you start, show up and learn with us every day.
+
+Here's how to make your move today:
+1. Open your broker account using our link: https://my.tradequo.com/register?referral=01a1d31e-bb66-73c6-b50d-102bdd360d83
+2. Fund your account. Start with $100 or more. Only use money you can afford to lose.
+3. Jump into Telegram and follow along with the challenge account: https://t.me/+gCOwBaAsqzAzMzMy
+
+Don't wait for the "perfect moment." It doesn't come. The people who grow the most are the ones who decide, act and stay consistent. Let today be the day you decide.
+
+See you in the group,
+The Breakaway Academy team
+
+P.S. Want help getting set up? Our $297 Private mentorship: https://breakaway.info/challenge#membership
+
+Trading involves risk and you can lose some or all of your money. Nothing in this email is financial advice.
+You signed up at breakaway.info/challenge. Reply "unsubscribe" to stop these emails.`;
+const week1Text = (name) => `Day one is here, ${firstName(name)}. Let's get going.
 
 The $500 to $5,000 Challenge officially starts today, and this is going to be an amazing trading week.
 
@@ -73,7 +105,7 @@ async function send(to, name) {
       to: [to],
       subject: SUBJECT,
       html: html.replaceAll("{{first_name}}", esc(firstName(name))),
-      text: textVersion(name),
+      text: (campaignName === "fund-account" ? fundAccountText : week1Text)(name),
       ...(at ? { scheduled_at: new Date(at).toISOString() } : {}),
       headers: { "List-Unsubscribe": `<mailto:${env.RESEND_FROM.match(/<(.+)>/)?.[1] || env.RESEND_FROM}?subject=unsubscribe>` },
     }),
