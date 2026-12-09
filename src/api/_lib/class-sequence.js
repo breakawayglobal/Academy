@@ -1,7 +1,7 @@
 // Follow-up sequence for the 2-Day Online Trading Introduction Class
 // (breakaway.info/events). When someone reserves a seat, every email below
 // whose send time is still in the future is scheduled for them in Resend
-// (scheduled_at). Follow-ups go every other day; the event day has 3 reminders.
+// (scheduled_at). Follow-ups go every other day; each class day has 3 reminders.
 //
 // All times are Curaçao / Atlantic time (AST, UTC-4).
 
@@ -255,6 +255,95 @@ ${FOOTER_TEXT}`,
     text: (n) => `We're going live, ${n}!
 
 Day 1 of the Trading Introduction Class is starting right now. Join here: ${LIVE_URL}
+
+See you in class,
+The Breakaway Academy team
+
+${FOOTER_TEXT}`,
+  },
+  {
+    key: 'day2-morning',
+    sendAt: '2026-12-18T13:00:00Z', // Fri Dec 18, 9:00 AM AST
+    subject: 'Tonight at 7 PM: Day 2 — your trading plan',
+    build: (n) => ({
+      preheader: 'Day 2 tonight: risk management, your trading plan and live Q&A.',
+      eyebrow: 'TODAY · DAY 2',
+      heading: `Day 2 is tonight, ${esc(n)}!`,
+      body:
+        p(`Last night you learned the #1 mistake. Tonight at ${b('7:00 PM AST')} we turn it into a plan you can actually follow.`) +
+        p(`${b("On tonight's agenda:")}`) +
+        list([
+          'Risk management: how much to risk per trade so one loss never wipes you out',
+          `Step by step: planning a ${gold('Gold')} trade and a ${blue('Nasdaq')} trade`,
+          'Building your own simple trading plan',
+          'Live Q&amp;A — bring your questions',
+        ]) +
+        p(`Missed Day 1? Come anyway — tonight still stands on its own.`) +
+        button(LIVE_URL, 'My class link →') +
+        timesNote,
+      vip: null,
+    }),
+    text: (n) => `Day 2 is tonight, ${n}!
+
+Last night you learned the #1 mistake. Tonight at 7:00 PM AST we turn it into a plan you can actually follow.
+
+On tonight's agenda:
+1. Risk management: how much to risk per trade so one loss never wipes you out
+2. Step by step: planning a Gold trade and a Nasdaq trade
+3. Building your own simple trading plan
+4. Live Q&A — bring your questions
+
+Missed Day 1? Come anyway — tonight still stands on its own.
+
+Your class link: ${LIVE_URL}
+(7:00 – 9:00 PM AST; 6:00 – 8:00 PM in Jamaica)
+
+See you in class,
+The Breakaway Academy team
+
+${FOOTER_TEXT}`,
+  },
+  {
+    key: 'day2-1h',
+    sendAt: '2026-12-18T22:00:00Z', // Fri Dec 18, 6:00 PM AST
+    subject: 'Day 2 starts in 1 hour ⏰',
+    build: (n) => ({
+      preheader: 'Day 2 starts at 7:00 PM AST. Bring your questions for the live Q&A.',
+      eyebrow: 'STARTS IN 1 HOUR',
+      heading: `One hour to Day 2, ${esc(n)}.`,
+      body:
+        p(`Day 2 of the Trading Introduction Class starts at ${b('7:00 PM AST')} — in one hour.`) +
+        p(`Tonight we build your trading plan and plan a Gold and a Nasdaq trade together. Write down your questions — we finish with a live Q&amp;A.`) +
+        button(LIVE_URL, 'Join the class →'),
+      vip: null,
+    }),
+    text: (n) => `One hour to Day 2, ${n}.
+
+Day 2 of the Trading Introduction Class starts at 7:00 PM AST — in one hour. Tonight we build your trading plan and plan a Gold and a Nasdaq trade together. Bring your questions for the live Q&A.
+
+Join the class: ${LIVE_URL}
+
+See you in class,
+The Breakaway Academy team
+
+${FOOTER_TEXT}`,
+  },
+  {
+    key: 'day2-live',
+    sendAt: '2026-12-18T22:55:00Z', // Fri Dec 18, 6:55 PM AST
+    subject: "🔴 Day 2 is starting now — join here",
+    build: (n) => ({
+      preheader: 'Day 2 is starting. Tap to join the class.',
+      eyebrow: 'STARTING NOW',
+      heading: `Day 2 is going live, ${esc(n)}!`,
+      body:
+        p(`Day 2 of the Trading Introduction Class is starting right now. Tap the button to join — see you inside.`) +
+        button(LIVE_URL, 'Join the class now →'),
+      vip: null,
+    }),
+    text: (n) => `Day 2 is going live, ${n}!
+
+Day 2 of the Trading Introduction Class is starting right now. Join here: ${LIVE_URL}
 
 See you in class,
 The Breakaway Academy team
