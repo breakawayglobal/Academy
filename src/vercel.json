@@ -2,6 +2,10 @@
   "rewrites": [
     { "source": "/challenge", "destination": "https://www.visamclub.com/challenge" },
     { "source": "/challenge/:path*", "destination": "https://www.visamclub.com/challenge/:path*" },
+    { "source": "/class", "destination": "https://www.visamclub.com/class" },
+    { "source": "/class/:path*", "destination": "https://www.visamclub.com/class/:path*" },
+    { "source": "/events", "destination": "https://www.visamclub.com/class" },
+    { "source": "/events/:path*", "destination": "https://www.visamclub.com/class/:path*" },
     { "source": "/privacy-policy.html", "destination": "https://www.visamclub.com/privacy-policy.html" },
     { "source": "/assets/:path*", "destination": "https://www.visamclub.com/assets/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
