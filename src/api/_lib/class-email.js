@@ -11,19 +11,19 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'trader';
 
 const SESSIONS = [
-  ['DAY 1', 'Thursday, December 17', 'The #1 mistake that keeps most traders broke & how Gold and the Nasdaq move'],
-  ['DAY 2', 'Friday, December 18', 'Risk management, your trading plan & planning a Gold and a Nasdaq trade'],
+  ['DAY 1', 'Thursday, December 17', '7:00 – 9:00 PM AST', 'The #1 mistake that keeps most traders broke & how Gold and the Nasdaq move'],
+  ['DAY 2', 'Friday, December 18', '5:30 – 7:30 PM AST', 'Risk management, your trading plan & planning a Gold and a Nasdaq trade'],
 ];
 
 function html(name) {
-  const rows = SESSIONS.map(([d, date, topic], i) => `<tr><td style="padding:${i ? '12px' : '0'} 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1d2a3c;border-radius:12px;background:#0e1624;"><tr><td style="padding:14px 16px;">
-<p style="margin:0;font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;color:#22f08a;">${d} · 7:00 – 9:00 PM AST</p>
+  const rows = SESSIONS.map(([d, date, time, topic], i) => `<tr><td style="padding:${i ? '12px' : '0'} 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1d2a3c;border-radius:12px;background:#0e1624;"><tr><td style="padding:14px 16px;">
+<p style="margin:0;font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;color:#22f08a;">${d} · ${time}</p>
 <p style="margin:4px 0 2px;font-size:17px;font-weight:700;color:#f4f7fb;">${date}</p>
 <p style="margin:0;font-size:14px;line-height:1.5;color:#c9d2df;">${topic}</p></td></tr></table></td></tr>`).join('\n');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>${esc(SUBJECT)}</title></head>
 <body style="margin:0;padding:0;background:#04070d;">
-<div style="display:none;max-height:0;overflow:hidden;">Your free seat is reserved. Learn to trade Gold &amp; the Nasdaq — Dec 17 &amp; 18, 7–9 PM AST.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Your free seat is reserved. Learn to trade Gold &amp; the Nasdaq — Thu Dec 17 (7–9 PM) &amp; Fri Dec 18 (5:30–7:30 PM AST).</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#04070d;"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Helvetica,Arial,sans-serif;color:#f4f7fb;">
 <tr><td align="center" style="padding:0 0 28px;"><img src="https://breakaway.info/assets/images/challenge/breakaway-academy-logo.png" width="150" alt="Breakaway Academy" style="display:block;width:150px;height:auto;border:0;"></td></tr>
@@ -47,7 +47,7 @@ function html(name) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${rows}
 </table>
-<p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#8d9bb0;">Times are Curaçao / Atlantic time (AST). Same time in Aruba, Bonaire, Sint Maarten and Barbados; 6:00 – 8:00 PM in Jamaica.</p>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#8d9bb0;">Times are Curaçao / Atlantic time (AST). Same time in Aruba, Bonaire, Sint Maarten and Barbados; in Jamaica it's 6:00 – 8:00 PM and 4:30 – 6:30 PM.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 0;"><tr><td align="center" style="border-radius:12px;background:#22f08a;">
 <a href="${WELCOME_URL}" style="display:block;padding:16px 24px;font-size:17px;font-weight:700;color:#03130a;text-decoration:none;border-radius:12px;">Add both dates to my calendar →</a></td></tr></table>
 <p style="margin:28px 0 10px;font-size:16px;font-weight:700;color:#f4f7fb;">How to join</p>
@@ -77,10 +77,10 @@ function text(name) {
 
 Thanks for registering for the 2-Day Online Trading Introduction Class. Over two live evenings you'll discover the #1 mistake that keeps most traders broke, learn how to trade Gold (XAU/USD) and the Nasdaq (NAS100), and leave with a plan.
 
-SAVE THE DATES (7:00 – 9:00 PM AST, Curaçao / Atlantic time)
-- Day 1: Thursday, December 17 — The #1 mistake & how Gold and the Nasdaq move
-- Day 2: Friday, December 18 — Risk management, your trading plan & planning a Gold and a Nasdaq trade
-(6:00 – 8:00 PM in Jamaica)
+SAVE THE DATES (Curaçao / Atlantic time, AST)
+- Day 1: Thursday, December 17, 7:00 – 9:00 PM — The #1 mistake & how Gold and the Nasdaq move
+- Day 2: Friday, December 18, 5:30 – 7:30 PM — Risk management, your trading plan & planning a Gold and a Nasdaq trade
+(Jamaica: 6:00 – 8:00 PM and 4:30 – 6:30 PM)
 
 Add both dates to your calendar: ${WELCOME_URL}
 

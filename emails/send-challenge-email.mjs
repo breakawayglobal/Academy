@@ -30,6 +30,8 @@ const args = process.argv.slice(2);
 const CAMPAIGNS = {
   "week-1": { subject: "Day one is here. Join us in Telegram 🚀", template: "challenge-week-1.html" },
   "fund-account": { subject: "Your dream is one decision away", template: "challenge-fund-account.html" },
+  // Skips anyone already registered for the class.
+  "class-invite": { subject: "Tomorrow: a free trading class for you 🎓", template: "challenge-class-invite.html", skipClassRegistered: true },
 };
 const campaignName = args.includes("--campaign") ? args[args.indexOf("--campaign") + 1] : "week-1";
 if (!CAMPAIGNS[campaignName]) { console.error(`Unknown --campaign. Use: ${Object.keys(CAMPAIGNS).join(", ")}`); process.exit(1); }
@@ -74,6 +76,27 @@ P.S. Want help getting set up? Our $297 Private mentorship: https://breakaway.in
 
 Trading involves risk and you can lose some or all of your money. Nothing in this email is financial advice.
 You signed up at breakaway.info/challenge. Reply "unsubscribe" to stop these emails.`;
+const classInviteText = (name) => `${firstName(name)}, tomorrow we're hosting a free trading class — and you're invited.
+
+As part of the $500 → $5,000 Challenge community, you get first access to our free 2-Day Online Trading Introduction Class.
+
+Over two live evenings you'll discover the #1 mistake that keeps most traders broke, learn how to trade Gold and the Nasdaq, and leave with a plan.
+
+Day 1: Thursday, December 17 · 7:00 – 9:00 PM AST
+Day 2: Friday, December 18 · 5:30 – 7:30 PM AST
+Live online on Zoom.
+
+Register free here: https://www.breakaway.info/events
+(Register so you get the class link and reminders by email.)
+
+See you tomorrow,
+The Breakaway Academy team
+
+P.S. Want personal help? The VIP seat ($97) adds an extra 1-hour VIP session, your own trading plan and help setting up your broker account: https://www.breakaway.info/events#seats
+
+This class is educational. Trading involves risk and you can lose some or all of your money. Nothing in this email is financial advice.
+You signed up at breakaway.info/challenge. Reply "unsubscribe" to stop these emails.`;
+const TEXTS = { "week-1": (n) => week1Text(n), "fund-account": (n) => fundAccountText(n), "class-invite": (n) => classInviteText(n) };
 const week1Text = (name) => `Day one is here, ${firstName(name)}. Let's get going.
 
 The $500 to $5,000 Challenge officially starts today, and this is going to be an amazing trading week.
@@ -105,7 +128,7 @@ async function send(to, name) {
       to: [to],
       subject: SUBJECT,
       html: html.replaceAll("{{first_name}}", esc(firstName(name))),
-      text: (campaignName === "fund-account" ? fundAccountText : week1Text)(name),
+      text: TEXTS[campaignName](name),
       ...(at ? { scheduled_at: new Date(at).toISOString() } : {}),
       headers: { "List-Unsubscribe": `<mailto:${env.RESEND_FROM.match(/<(.+)>/)?.[1] || env.RESEND_FROM}?subject=unsubscribe>` },
     }),
@@ -124,7 +147,16 @@ if (!sendAll) {
 const r = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/challenge_members?select=name,email,status&order=created_at`, {
   headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
 });
-const members = (await r.json()).filter((m) => m.status !== "inactive");
+let members = (await r.json()).filter((m) => m.status !== "inactive");
+if (CAMPAIGNS[campaignName].skipClassRegistered) {
+  const cr = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/class_registrations?select=email`, {
+    headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
+  });
+  const registered = new Set((await cr.json()).map((x) => x.email.toLowerCase()));
+  const before = members.length;
+  members = members.filter((m) => !registered.has(m.email.toLowerCase()));
+  console.log(`Skipping ${before - members.length} already registered for the class.`);
+}
 const already = new Set(existsSync(LOG) ? readFileSync(LOG, "utf8").split("\n").filter(Boolean) : []);
 const todo = members.filter((m) => !already.has(m.email.toLowerCase()));
 console.log(`${members.length} enrollees, ${todo.length} not yet sent.`);

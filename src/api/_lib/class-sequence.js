@@ -27,6 +27,7 @@ const button = (href, label, primary = true) => `<table role="presentation" widt
 const list = (items) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 16px;font-size:15px;line-height:1.5;color:#c9d2df;">${items
   .map((t, i) => `<tr><td width="28" valign="top" style="padding:0 0 10px;color:#22f08a;font-weight:700;">${i + 1}</td><td style="padding:0 0 10px;">${t}</td></tr>`)
   .join('')}</table>`;
+const day2Note = `<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#8d9bb0;">Day 2: 5:30 – 7:30 PM Curaçao / Atlantic time (AST) — same time in Aruba, Bonaire, Sint Maarten and Barbados; 4:30 – 6:30 PM in Jamaica.</p>`;
 const timesNote = `<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#8d9bb0;">7:00 – 9:00 PM Curaçao / Atlantic time (AST) — same time in Aruba, Bonaire, Sint Maarten and Barbados; 6:00 – 8:00 PM in Jamaica.</p>`;
 
 const vipBox = (headline) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #6b5420;border-radius:14px;background:#17130a;"><tr><td style="padding:20px 22px;">
@@ -264,39 +265,39 @@ ${FOOTER_TEXT}`,
   {
     key: 'day2-morning',
     sendAt: '2026-12-18T13:00:00Z', // Fri Dec 18, 9:00 AM AST
-    subject: 'Tonight at 7 PM: Day 2 — your trading plan',
+    subject: 'Today at 5:30 PM: Day 2 — your trading plan',
     build: (n) => ({
-      preheader: 'Day 2 tonight: risk management, your trading plan and live Q&A.',
+      preheader: 'Day 2 starts earlier today: 5:30 PM AST. Risk management, your trading plan and live Q&A.',
       eyebrow: 'TODAY · DAY 2',
-      heading: `Day 2 is tonight, ${esc(n)}!`,
+      heading: `Day 2 is today, ${esc(n)} — at 5:30 PM!`,
       body:
-        p(`Last night you learned the #1 mistake. Tonight at ${b('7:00 PM AST')} we turn it into a plan you can actually follow.`) +
-        p(`${b("On tonight's agenda:")}`) +
+        p(`Last night you learned the #1 mistake. Today we turn it into a plan you can actually follow. ${b('Note the earlier time: Day 2 starts at 5:30 PM AST')} (until 7:30 PM).`) +
+        p(`${b("On today's agenda:")}`) +
         list([
           'Risk management: how much to risk per trade so one loss never wipes you out',
           `Step by step: planning a ${gold('Gold')} trade and a ${blue('Nasdaq')} trade`,
           'Building your own simple trading plan',
           'Live Q&amp;A — bring your questions',
         ]) +
-        p(`Missed Day 1? Come anyway — tonight still stands on its own.`) +
+        p(`Missed Day 1? Come anyway — today still stands on its own.`) +
         button(LIVE_URL, 'My class link →') +
-        timesNote,
+        day2Note,
       vip: null,
     }),
-    text: (n) => `Day 2 is tonight, ${n}!
+    text: (n) => `Day 2 is today, ${n} — at 5:30 PM!
 
-Last night you learned the #1 mistake. Tonight at 7:00 PM AST we turn it into a plan you can actually follow.
+Last night you learned the #1 mistake. Today we turn it into a plan you can actually follow. Note the earlier time: Day 2 runs 5:30 – 7:30 PM AST.
 
-On tonight's agenda:
+On today's agenda:
 1. Risk management: how much to risk per trade so one loss never wipes you out
 2. Step by step: planning a Gold trade and a Nasdaq trade
 3. Building your own simple trading plan
 4. Live Q&A — bring your questions
 
-Missed Day 1? Come anyway — tonight still stands on its own.
+Missed Day 1? Come anyway — today still stands on its own.
 
 Your class link: ${LIVE_URL}
-(7:00 – 9:00 PM AST; 6:00 – 8:00 PM in Jamaica)
+(5:30 – 7:30 PM AST; 4:30 – 6:30 PM in Jamaica)
 
 See you in class,
 The Breakaway Academy team
@@ -305,21 +306,21 @@ ${FOOTER_TEXT}`,
   },
   {
     key: 'day2-1h',
-    sendAt: '2026-12-18T22:00:00Z', // Fri Dec 18, 6:00 PM AST
+    sendAt: '2026-12-18T20:30:00Z', // Fri Dec 18, 4:30 PM AST
     subject: 'Day 2 starts in 1 hour ⏰',
     build: (n) => ({
-      preheader: 'Day 2 starts at 7:00 PM AST. Bring your questions for the live Q&A.',
+      preheader: 'Day 2 starts at 5:30 PM AST. Bring your questions for the live Q&A.',
       eyebrow: 'STARTS IN 1 HOUR',
       heading: `One hour to Day 2, ${esc(n)}.`,
       body:
-        p(`Day 2 of the Trading Introduction Class starts at ${b('7:00 PM AST')} — in one hour.`) +
+        p(`Day 2 of the Trading Introduction Class starts at ${b('5:30 PM AST')} — in one hour.`) +
         p(`Tonight we build your trading plan and plan a Gold and a Nasdaq trade together. Write down your questions — we finish with a live Q&amp;A.`) +
         button(LIVE_URL, 'Join the class →'),
       vip: null,
     }),
     text: (n) => `One hour to Day 2, ${n}.
 
-Day 2 of the Trading Introduction Class starts at 7:00 PM AST — in one hour. Tonight we build your trading plan and plan a Gold and a Nasdaq trade together. Bring your questions for the live Q&A.
+Day 2 of the Trading Introduction Class starts at 5:30 PM AST — in one hour. Tonight we build your trading plan and plan a Gold and a Nasdaq trade together. Bring your questions for the live Q&A.
 
 Join the class: ${LIVE_URL}
 
@@ -330,7 +331,7 @@ ${FOOTER_TEXT}`,
   },
   {
     key: 'day2-live',
-    sendAt: '2026-12-18T22:55:00Z', // Fri Dec 18, 6:55 PM AST
+    sendAt: '2026-12-18T21:25:00Z', // Fri Dec 18, 5:25 PM AST
     subject: "🔴 Day 2 is starting now — join here",
     build: (n) => ({
       preheader: 'Day 2 is starting. Tap to join the class.',
