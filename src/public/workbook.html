@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head data-own>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex Introduction Workbook</title>
+<meta name="claude:search" content="An interactive forex trading workbook for beginners that students fill in, check and download. It covers currency pairs, pips, trading sessions, a five-step trading method, support and resistance, risk and lot sizes, trade management, NASDAQ and gold, broker selection, a trading plan and a trade journal. Answers save in the browser, exercises can be checked instantly, and built-in calculators work out pips, risk-to-reward and lot sizes. Dark plum pages with rose highlights and a candlestick chart cover.">
+<link data-own rel="preconnect" href="https://fonts.googleapis.com">
+<link data-own rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap">
+<style data-own>
+:root{color-scheme:dark;--bg:#1a0f1f;--s1:#22142a;--s2:#2d1c35;--ln:#45304f;--ink:#fff;--mu:#cdbfd8;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#7fe0b0;--bad:#ff7a7a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,48px);letter-spacing:-.01em;margin-bottom:14px}
+h3{font-weight:500;font-size:21px;margin:34px 0 10px}
+p,li{max-width:70ch}
+a{color:var(--rose)}
+strong{font-weight:600;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--ln)}
+.band:nth-of-type(even){background:var(--s1)}
+.lede{font-size:18px;color:var(--mu)}
+.muted{color:var(--mu)}
+.small{font-size:14px;color:var(--mu)}
+.tag{display:inline-block;font-size:14px;color:var(--dusk);margin-bottom:10px}
+
+/* top bar */
+#bar{position:sticky;top:0;z-index:20;background:rgba(26,15,31,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+#bar .row{display:flex;align-items:center;gap:14px;padding-block:8px}
+#bar .ttl{font:500 16px "Inter Tight",Inter,sans-serif;white-space:nowrap}
+#bar .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:90px}
+.meter{flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;max-width:260px}
+.meter i{display:block;height:100%;width:0;background:var(--rose);transition:width .3s}
+#pct{font-size:14px;color:var(--mu);white-space:nowrap}
+nav.scroll{display:flex;gap:4px;padding-bottom:8px;scrollbar-width:thin}
+nav.scroll a{flex:none;color:var(--mu);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--s2);color:#fff}
+@media(max-width:560px){#bar .ttl{display:none}}
+
+/* buttons & fields */
+button,.btn{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ln);background:var(--s2);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:hover{border-color:var(--dusk)}
+button.pri{background:var(--rose);border-color:var(--rose);color:#2a0f18}
+button.pri:hover{background:#ffa6b6}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:#fff;background:var(--s2);border:1px solid var(--ln);border-radius:8px;min-height:44px;padding:8px 12px;width:100%}
+textarea{min-height:76px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#9d8cab}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--rose);flex:none;margin:0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+label{display:block}
+
+/* hero */
+#hero{padding-block:clamp(28px,4vw,56px) 0;border:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.by{color:var(--mu);margin:14px 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#chart{width:100%;height:clamp(260px,38vw,440px);display:block}
+.risk{margin-top:clamp(24px,3vw,40px);padding:18px 0;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px;font-size:15px;color:var(--mu)}
+.risk b{color:var(--rose);font-weight:600}
+
+/* forms grid */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 20px;margin-top:18px}
+.fgrid label span{display:block;font-size:14px;color:var(--mu);margin-bottom:4px}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th{font-weight:500;color:var(--mu);text-align:left;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+td input,td select,td textarea{min-height:40px;padding:6px 10px}
+td.c{white-space:nowrap}
+tr.now td{background:rgba(255,143,163,.12)}
+tr.now td:first-child{box-shadow:inset 3px 0 var(--rose)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+td.ok input,td.ok select{border-color:var(--ok)}td.bad input,td.bad select{border-color:var(--bad)}
+#jt{min-width:1280px}
+#jt td{padding:6px 4px}#jt th{padding:8px 4px}
+#jt input,#jt select{padding:6px 8px;font-size:15px}
+
+/* lists */
+ul.k,ol.k{padding-left:20px}
+ul.k li,ol.k li{margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+
+/* exercises */
+.ex{margin-top:30px;padding:22px clamp(16px,2.4vw,28px);background:var(--s2);border-radius:14px}
+.band:nth-of-type(even) .ex{background:#331f3c}
+.ex>h3{margin-top:0;color:var(--rose)}
+.q{margin:16px 0}
+.q>label{margin-bottom:6px}
+.q .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.q .line input{flex:1 1 220px}
+.fb{font-size:14px;min-height:0}
+.fb.ok::before{content:"✓ "}.fb.bad::before{content:"✗ "}
+.show{font-size:15px;color:var(--mu);margin-top:6px;padding-left:12px;border-left:2px solid var(--dusk)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+/* checklists */
+.chk{list-style:none;padding:0;margin:10px 0}
+.chk li{margin:0}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer}
+.chk input:checked+span{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--dusk)}
+.cnt{font-size:14px;color:var(--rose)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 0;counter-reset:s}
+.steps a{display:block;text-decoration:none;color:#fff;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:14px;position:relative}
+.steps a:hover{border-color:var(--rose)}
+.steps small{display:block;color:var(--rose);font-size:13px}
+.steps b{display:block;font:500 17px "Inter Tight",Inter,sans-serif;margin:2px 0 4px}
+.steps span{font-size:13px;color:var(--mu)}
+.loop{margin-top:10px;border:1px solid var(--rose);border-radius:12px;padding:12px 16px;text-align:center;color:#fff;background:rgba(255,143,163,.08);font-size:15px}
+.loop span{color:var(--mu)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.rules{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.rules li{background:var(--s2);border-radius:999px;padding:8px 14px;font-size:15px}
+
+/* calculators */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px;padding:24px;border:1px solid var(--dusk);border-radius:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc h3{margin-top:0}
+.calc .fgrid{margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font:300 clamp(44px,6vw,72px)/1 "Inter Tight",Inter,sans-serif;color:var(--rose)}
+.out dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0}
+.out dt{color:var(--mu);font-size:15px}.out dd{margin:0;font-weight:500}
+.seg{display:flex;gap:4px;background:var(--s2);border-radius:10px;padding:4px;width:max-content;max-width:100%;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--rose);color:#2a0f18}
+
+/* bars */
+.bars{margin-top:14px;display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.bars i{display:block;height:22px;border-radius:4px;background:var(--dusk)}
+.bars .hi i{background:var(--rose)}
+.bars em{font-style:normal;text-align:right}
+
+/* now banner */
+#now{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:12px 16px;border-radius:12px;background:var(--s2);font-size:15px}
+#now b{font:500 26px "Inter Tight",Inter,sans-serif;color:var(--rose)}
+
+/* review */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:18px 0}
+.stats div{border-top:2px solid var(--ln);padding-top:10px}
+.stats b{display:block;font:300 40px/1.1 "Inter Tight",Inter,sans-serif}
+.stats span{font-size:14px;color:var(--mu)}
+.stats .pos b{color:var(--ok)}.stats .neg b{color:var(--bad)}
+
+details{margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--rose)}
+#gq{max-width:360px;margin:6px 0}
+dialog{background:var(--s1);color:#fff;border:1px solid var(--ln);border-radius:14px;padding:24px;max-width:420px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#1a0f1f;padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+footer{padding:36px 0 60px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln)}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-size:13px}.stack td:empty{display:none}}
+
+@media print{
+  :root{--bg:#fff;--s1:#fff;--s2:#f4f1f6;--ln:#ccc;--ink:#000;--mu:#444;--rose:#b0103a}
+  body{background:#fff;color:#000;font-size:12px}
+  strong,.steps a,.loop,dialog{color:#000}
+  #bar,.acts,button,#hero svg,nav,#toast,.calc .seg{display:none!important}
+  .band{break-inside:auto;padding-block:18px}
+  .ex{background:#f7f4f8!important;break-inside:avoid}
+  input,select,textarea{background:#fff;color:#000;border:1px solid #999}
+  details{display:block}details>*{display:block}
+  #jt{min-width:0;font-size:10px}
+}
+</style>
+<script data-own>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header id="bar">
+  <div class="wrap">
+    <div class="row">
+      <span class="ttl">Forex workbook</span>
+      <div class="prog"><div class="meter"><i id="meter"></i></div><span id="pct">0% filled in</span></div>
+      <button class="sm pri" id="dl1" hidden>Download</button>
+    </div>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#start">Start</a><a href="#intro1">What is forex</a><a href="#intro2">Method</a><a href="#step1">1 Bias</a><a href="#step2">2 Levels</a><a href="#step3">3 Setup</a><a href="#step4">4 Risk</a><a href="#step5">5 Manage</a><a href="#nasdaq">NASDAQ</a><a href="#gold">Gold</a><a href="#broker">Broker</a><a href="#telegram">Telegram</a><a href="#twf">TWF</a><a href="#plan">Plan</a><a href="#journal">Journal</a><a href="#key">Answer key</a><a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<section id="hero" class="band">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <h1>Forex Introduction Workbook</h1>
+        <p class="by">Marvin Sambo · Dec 9, 2026</p>
+        <p class="lede">This workbook follows the class in order: two introduction lessons, the five-step trading method, then the markets, tools and community you will trade with. Each lesson ends with exercises. Fill in your answers here, check them instantly, and bring the workbook to every class.</p>
+        <div class="acts">
+          <a class="btn" href="#start" style="background:var(--rose);border-color:var(--rose);color:#2a0f18">Start the workbook</a>
+          <button id="dl2" hidden>Download my workbook</button>
+          <button id="cp">Copy my answers</button>
+          <button id="pr" hidden>Print or save as PDF</button>
+        </div>
+        <p class="small" id="savenote">Your answers save automatically in this browser.</p>
+      </div>
+      <svg id="chart" role="img" aria-label="Candlestick chart: price falls into a support zone, prints a rejection candle, and rallies toward resistance. Entry, stop loss and take profit are marked."></svg>
+    </div>
+    <div class="risk">
+      <p><b>Before you start:</b> practise everything in this workbook on a <strong>demo account</strong> first. Move to a live account only after you have followed your trading plan for at least 20 demo trades.</p>
+      <p><b>Risk notice:</b> trading forex, indices and gold with leverage carries a high risk of losing money, and you can lose more than you expect. This workbook is education, not financial advice. Only trade with money you can afford to lose.</p>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="band">
+  <div class="wrap">
+    <h2>Student details</h2>
+    <p class="muted">Kept only in this browser and in copies you download yourself.</p>
+    <div class="fgrid">
+      <label><span>Name</span><input id="sd_name" autocomplete="name"></label>
+      <label><span>Phone / WhatsApp</span><input id="sd_phone" type="tel" autocomplete="tel"></label>
+      <label><span>Email</span><input id="sd_email" type="email" autocomplete="email"></label>
+      <label><span>Class start date</span><input id="sd_date" type="date"></label>
+      <label><span>Trading account</span><select id="sd_acct"><option value="">Choose</option><option>Demo</option><option>Live</option></select></label>
+      <label><span>Starting account balance (USD)</span><input id="sd_bal" inputmode="decimal" placeholder="e.g. 1000"></label>
+    </div>
+  </div>
+</section>
+
+<section id="intro1" class="band">
+  <div class="wrap">
+    <span class="tag">Introduction 1</span>
+    <h2>What is forex trading</h2>
+    <p class="lede">Forex (foreign exchange, or FX) is the buying of one currency while selling another, to profit from the change in their exchange rate. It is the largest financial market in the world and trades 24 hours a day, Monday to Friday.</p>
+
+    <h3>Currency pairs</h3>
+    <p>Currencies always trade in pairs. In <strong>EUR/USD = 1.0850</strong>, the first currency (EUR) is the <strong>base</strong> and the second (USD) is the <strong>quote</strong>: 1 euro costs 1.0850 US dollars.</p>
+    <ul class="k">
+      <li><strong>Buy (long):</strong> you expect the base currency to get stronger. Price goes up = profit.</li>
+      <li><strong>Sell (short):</strong> you expect the base currency to get weaker. Price goes down = profit.</li>
+    </ul>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Type</th><th>Examples</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Majors</td><td>EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, USD/CAD, NZD/USD</td><td>Include the USD, lowest spreads, most liquid</td></tr>
+        <tr><td>Minors (crosses)</td><td>EUR/GBP, GBP/JPY, EUR/JPY, AUD/NZD</td><td>No USD, slightly wider spreads</td></tr>
+        <tr><td>Exotics</td><td>USD/MXN, USD/ZAR, EUR/TRY</td><td>Wide spreads, big moves, not for beginners</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Key words</h3>
+    <div class="cols">
+      <ul class="k">
+        <li><strong>Pip:</strong> the standard unit of price movement. For most pairs it is the 4th decimal (0.0001). For JPY pairs it is the 2nd decimal (0.01).</li>
+        <li><strong>Spread:</strong> the difference between the buy (ask) and sell (bid) price. This is the broker's fee on each trade.</li>
+        <li><strong>Lot:</strong> the size of your trade. 1 standard lot = 100,000 units, 1 mini lot (0.10) = 10,000, 1 micro lot (0.01) = 1,000.</li>
+      </ul>
+      <ul class="k">
+        <li><strong>Leverage:</strong> the broker lets you control a large position with a small deposit (margin). 1:100 means USD 1,000 controls USD 100,000. Leverage makes wins <strong>and losses</strong> bigger.</li>
+        <li><strong>Margin:</strong> the money the broker holds aside to keep your trade open.</li>
+        <li><strong>Stop loss (SL) / Take profit (TP):</strong> orders that close your trade automatically at a set loss or profit.</li>
+      </ul>
+    </div>
+
+    <div class="calc">
+      <div>
+        <h3>Pip counter</h3>
+        <p class="small">Type two prices to see how many pips the market moved.</p>
+        <div class="fgrid">
+          <label><span>Pair type</span><select id="pc_t" data-calc><option value="4">Most pairs (0.0001)</option><option value="2">JPY pairs (0.01)</option></select></label>
+          <label><span>From price</span><input id="pc_a" data-calc inputmode="decimal" value="1.0850"></label>
+          <label><span>To price</span><input id="pc_b" data-calc inputmode="decimal" value="1.0880"></label>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="big" id="pc_out">30 pips</div>
+        <dl><dt>Direction</dt><dd id="pc_dir">Up</dd><dt>Value on 1 standard lot</dt><dd id="pc_val">USD 300 (pairs ending in USD)</dd></dl>
+      </div>
+    </div>
+
+    <h3>Trading sessions (Curaçao time)</h3>
+    <p>The market moves most when big financial centres are open. Curaçao is on UTC-4 all year and does not change its clocks, so session times shift by one hour when Europe and the US change theirs.</p>
+    <div id="now" aria-live="polite"></div>
+    <div class="scroll"><table class="stack" id="sess">
+      <thead><tr><th>Session</th><th>Approx. hours (Nov to Mar)</th><th>Approx. hours (Apr to Oct)</th><th>Character</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <div class="ex">
+      <h3>Exercises</h3>
+      <div class="pair">
+        <div class="q" data-kw="gbp" data-show="GBP is the base."><label for="i1_1a">1a. In GBP/USD = 1.2700, which currency is the base?</label><input id="i1_1a"></div>
+        <div class="q" data-kw="usd" data-show="USD is the quote."><label for="i1_1b">1b. Which is the quote?</label><input id="i1_1b"></div>
+      </div>
+      <div class="q" data-kw="buy/long" data-show="Buy."><label for="i1_2">2. You think the euro will get stronger against the dollar. Do you buy or sell EUR/USD?</label><input id="i1_2"></div>
+      <div class="q" data-num="30" data-show="30 pips."><label for="i1_3">3. EUR/USD moves from 1.0850 to 1.0880. How many pips is that?</label><input id="i1_3"></div>
+      <div class="q" data-num="50" data-kw="down/fall/lower/drop/sell" data-show="50 pips, down."><label for="i1_4">4. USD/JPY moves from 150.20 to 149.70. How many pips is that, and in which direction?</label><input id="i1_4"></div>
+      <div class="q" data-num="250" data-show="USD 250 of margin (50,000 ÷ 200)."><label for="i1_5">5. Your broker offers 1:200 leverage. How much money controls a USD 50,000 position?</label><input id="i1_5"></div>
+      <div class="q"><label for="i1_6">6. Which session overlap will you focus on, and at what time is that in Curaçao?</label><textarea id="i1_6"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="intro2" class="band">
+  <div class="wrap">
+    <span class="tag">Introduction 2</span>
+    <h2>Trading methodology</h2>
+    <p class="lede">Every trade in this course follows the same five steps, in the same order. A trader who skips a step is guessing; a trader who follows all five has a repeatable process that can be measured and improved.</p>
+    <div class="steps">
+      <a href="#step1"><small>Step 1</small><b>Adopt a bias</b><span>Decide the direction (buy, sell or stay out) from the higher timeframes. Weekly, daily, H4.</span></a>
+      <a href="#step2"><small>Step 2</small><b>Mark levels</b><span>Find the price levels where the market has reacted before. S/R zones, D1 / H4.</span></a>
+      <a href="#step3"><small>Step 3</small><b>Find the setup</b><span>Wait for price to reach your level and give an entry signal, then place SL and TP.</span></a>
+      <a href="#step4"><small>Step 4</small><b>Execute</b><span>Calculate your lot size so a loss costs only your fixed risk (for example 1%).</span></a>
+      <a href="#step5"><small>Step 5</small><b>Manage</b><span>Move to break-even, take partial profits or close, then record it in your journal.</span></a>
+    </div>
+    <div class="loop"><strong>Journal and review</strong> <span>· record the result → it sharpens your next bias and your levels</span></div>
+
+    <h3>Golden rules of this method</h3>
+    <ul class="rules"><li>No bias, no trade.</li><li>No level, no trade.</li><li>No stop loss, no trade.</li><li>Risk the same small percentage on every trade.</li><li>Every trade goes in the journal, winners and losers.</li></ul>
+
+    <div class="ex">
+      <h3>Exercises</h3>
+      <p>1. Write the five steps from memory, in order:</p>
+      <div class="q" data-kw="bias" data-show="Adopt a bias."><label for="i2_a">a.</label><input id="i2_a"></div>
+      <div class="q" data-kw="support/resistance/level/s/r" data-show="Mark support and resistance."><label for="i2_b">b.</label><input id="i2_b"></div>
+      <div class="q" data-kw="opportunit/setup/signal/sl/stop/tp/entry" data-show="Identify an opportunity, SL and TP."><label for="i2_c">c.</label><input id="i2_c"></div>
+      <div class="q" data-kw="execut/risk/lot" data-show="Execute with risk management."><label for="i2_d">d.</label><input id="i2_d"></div>
+      <div class="q" data-kw="manag" data-show="Manage the trade."><label for="i2_e">e.</label><input id="i2_e"></div>
+      <div class="q"><label for="i2_2">2. Which step do you think you will find hardest, and why?</label><textarea id="i2_2"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="step1" class="band">
+  <div class="wrap">
+    <span class="tag">Step 1</span>
+    <h2>Adopting a bias</h2>
+    <p class="lede">Your bias is the direction you will trade today: buy only, sell only, or stay out. You set it on the higher timeframes before you look for any entry, so you trade with the bigger flow of the market instead of against it.</p>
+    <div class="cols">
+      <div>
+        <h3>Top-down analysis</h3>
+        <table class="stack">
+          <thead><tr><th>Timeframe</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Weekly (W1)</td><td>The big picture: overall trend and major levels</td></tr>
+            <tr><td>Daily (D1)</td><td>Your main bias for the day or week</td></tr>
+            <tr><td>4-hour (H4)</td><td>Confirms the bias, shows the current swing</td></tr>
+            <tr><td>1-hour / 15-min (H1 / M15)</td><td>Entry timing only (Step 3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Reading market structure</h3>
+        <ul class="k">
+          <li><strong>Uptrend (bullish bias):</strong> price makes <strong>higher highs (HH)</strong> and <strong>higher lows (HL)</strong>. Look for buys.</li>
+          <li><strong>Downtrend (bearish bias):</strong> price makes <strong>lower highs (LH)</strong> and <strong>lower lows (LL)</strong>. Look for sells.</li>
+          <li><strong>Range (neutral):</strong> price moves sideways between a clear high and low. Trade the edges or stay out.</li>
+          <li><strong>Break of structure (BOS):</strong> in an uptrend, a close below the last higher low warns that the trend may be changing. The opposite applies in a downtrend.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Bias checklist <span class="cnt" data-cnt="ck1"></span></h3>
+    <ul class="chk" id="ck1"></ul>
+
+    <div class="ex">
+      <h3>Exercises</h3>
+      <p>Open your charts and fill in your bias for these markets this week. The last column tells you whether your timeframes agree.</p>
+      <div class="scroll"><table class="stack" id="biasT">
+        <thead><tr><th>Market</th><th>Weekly trend</th><th>Daily trend</th><th>H4 trend</th><th>My bias</th><th>Check</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="q"><label class="chk" style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="s1_1"><span>1. Draw a simple uptrend on paper and label two HH and two HL points.</span></label></div>
+      <div class="q" data-show="Wait, or stay out. No trade until the H4 agrees with the daily."><label for="s1_2">2. What should you do when the daily and H4 trends disagree?</label><textarea id="s1_2"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="step2" class="band">
+  <div class="wrap">
+    <span class="tag">Step 2</span>
+    <h2>Understanding support and resistance levels</h2>
+    <p class="lede">Support and resistance are the price areas where the market has turned before and is likely to react again. They tell you <strong>where</strong> to trade; your bias tells you <strong>which way</strong>.</p>
+    <ul class="k">
+      <li><strong>Support:</strong> a floor below price, where buyers stepped in and pushed price up.</li>
+      <li><strong>Resistance:</strong> a ceiling above price, where sellers stepped in and pushed price down.</li>
+      <li><strong>Role reversal:</strong> when resistance breaks, it often becomes new support, and broken support often becomes new resistance.</li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h3>How to draw a level</h3>
+        <ol class="k">
+          <li>Start on the daily or H4 chart.</li>
+          <li>Find at least two clear turning points at about the same price.</li>
+          <li>Draw a <strong>zone</strong> (a thin rectangle), not a single line: price rarely turns at the exact same pip.</li>
+          <li>Keep only the 2 or 3 most obvious levels above and below price. A chart full of lines is a chart you cannot read.</li>
+          <li>Note round numbers (1.1000, 150.00, 2,000.00): they often act as levels too.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>What makes a level strong</h3>
+        <table>
+          <thead><tr><th>Stronger level</th><th>Weaker level</th></tr></thead>
+          <tbody>
+            <tr><td>Drawn on the weekly or daily</td><td>Drawn on M5 or M15 only</td></tr>
+            <tr><td>Price reacted 2 to 3 times</td><td>Touched once</td></tr>
+            <tr><td>Sharp, fast moves away from it</td><td>Slow, choppy reactions</td></tr>
+            <tr><td>Fresh (not tested many times recently)</td><td>Tested again and again (getting weaker)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ex">
+      <h3>Exercises</h3>
+      <p>Mark the levels on your charts, then record them here.</p>
+      <div class="scroll"><table class="stack" id="lvlT">
+        <thead><tr><th>Market</th><th>Resistance zone 1</th><th>Resistance zone 2</th><th>Support zone 1</th><th>Support zone 2</th><th>Timeframe used</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="q" data-show="A level that breaks often switches role: old resistance becomes new support, and old support becomes new resistance."><label for="s2_1">1. Explain role reversal in your own words:</label><textarea id="s2_1"></textarea></div>
+      <div class="q" data-show="Price rarely turns at the exact same pip, so a zone captures the whole area where buyers or sellers step in."><label for="s2_2">2. Why do we draw zones instead of lines?</label><textarea id="s2_2"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="step3" class="band">
+  <div class="wrap">
+    <span class="tag">Step 3</span>
+    <h2>Identify an opportunity, SL and TP</h2>
+    <p class="lede">An opportunity exists only when three things line up: your bias (Step 1), a level (Step 2), and an entry signal at that level. Then you place the stop loss and take profit before you click buy or sell.</p>
+    <div class="cols">
+      <div>
+        <h3>The setup</h3>
+        <ul class="k">
+          <li><strong>Buy setup:</strong> bias is bullish, price pulls back down into a support zone, and shows a bullish signal there.</li>
+          <li><strong>Sell setup:</strong> bias is bearish, price rallies up into a resistance zone, and shows a bearish signal there.</li>
+        </ul>
+        <h3>Entry signals (on H1 or M15)</h3>
+        <ul class="k">
+          <li><strong>Rejection candle (pin bar):</strong> a long wick into the zone and a close away from it.</li>
+          <li><strong>Engulfing candle:</strong> a candle whose body fully covers the previous candle's body, in your direction.</li>
+          <li><strong>Lower-timeframe break of structure:</strong> price breaks the last small swing in your direction after touching the zone.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Stop loss (SL)</h3>
+        <p>The stop loss goes where your idea is proven wrong, not at a random number of pips.</p>
+        <ul class="k">
+          <li><strong>Buy:</strong> a few pips <strong>below</strong> the support zone or the signal candle's low.</li>
+          <li><strong>Sell:</strong> a few pips <strong>above</strong> the resistance zone or the signal candle's high.</li>
+          <li>Add the spread so normal price noise does not close your trade.</li>
+        </ul>
+        <h3>Take profit (TP)</h3>
+        <ul class="k">
+          <li>Aim for the <strong>next opposite level</strong>: for a buy, the next resistance; for a sell, the next support.</li>
+          <li>Take only trades with a <strong>risk-to-reward (R:R) of at least 1:2</strong>: the possible profit is at least twice the possible loss.</li>
+        </ul>
+        <p><strong>R:R = distance to TP (pips) ÷ distance to SL (pips)</strong></p>
+        <p class="muted">Example: buy EUR/USD at 1.0850, SL at 1.0820 (30 pips), TP at 1.0910 (60 pips). R:R = 60 / 30 = 1:2. Valid trade.</p>
+      </div>
+    </div>
+    <div class="ex">
+      <h3>Exercises</h3>
+      <p>Work out the pips and R:R for each trade, then press Check. Row 4 is your own trade: type it in and the numbers fill in for you.</p>
+      <div class="scroll"><table class="stack" id="rrT">
+        <thead><tr><th>#</th><th>Market</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP</th><th>SL pips</th><th>TP pips</th><th>R:R</th><th>Take it?</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <button id="rrC">Check my answers</button> <span class="fb" id="rrF" aria-live="polite"></span>
+      <div class="q" data-show="A few pips above the resistance zone or the signal candle's high, plus the spread."><label for="s3_1">1. Where does the stop loss go on a sell trade?</label><textarea id="s3_1"></textarea></div>
+      <div class="q" data-show="Below 1:2 the possible profit is less than twice the possible loss, so losing trades eat the winners too quickly."><label for="s3_2">2. Why do we skip trades with an R:R below 1:2?</label><textarea id="s3_2"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="step4" class="band">
+  <div class="wrap">
+    <span class="tag">Step 4</span>
+    <h2>Execute the trade: risk management and lot sizes</h2>
+    <p class="lede">You decide how much you are willing to lose <strong>before</strong> you enter, then size the trade to match. The lot size is the result of a calculation, never a feeling.</p>
+    <div class="cols">
+      <div>
+        <h3>Risk rules</h3>
+        <ul class="k">
+          <li>Risk <strong>1% of your account per trade</strong> (maximum 2%). With USD 1,000, 1% = USD 10.</li>
+          <li>Maximum <strong>3% total risk</strong> open at the same time.</li>
+          <li>Stop trading for the day after <strong>2 losing trades</strong> in a row.</li>
+          <li>Never move your stop loss further away to "give the trade room".</li>
+          <li>Never add to a losing trade.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why 1%? What is left after ten losses in a row</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <h3>The lot size formula</h3>
+    <p><strong>Lot size = (Account balance × Risk %) ÷ (SL in pips × Pip value per 1 lot)</strong></p>
+    <p>For pairs that end in USD (EUR/USD, GBP/USD, AUD/USD, NZD/USD), 1 standard lot = <strong>USD 10 per pip</strong>. For other pairs, the pip value changes with the exchange rate: use your platform's or broker's position-size calculator.</p>
+    <p class="muted"><strong>Worked example:</strong> balance USD 1,000, risk 1% = USD 10, SL = 20 pips on EUR/USD. Lot size = 10 / (20 × 10) = <strong>0.05 lots</strong>. If the stop is hit, you lose USD 10. If TP is 40 pips away, you make USD 20.</p>
+
+    <div class="calc" id="lotcalc">
+      <div>
+        <h3>Lot size calculator</h3>
+        <div class="seg" role="group" aria-label="Market">
+          <button type="button" data-m="fx" aria-pressed="true">Forex (…/USD)</button><button type="button" data-m="nas" aria-pressed="false">NASDAQ</button><button type="button" data-m="xau" aria-pressed="false">Gold</button>
+        </div>
+        <div class="fgrid">
+          <label><span>Account balance (USD)</span><input id="lc_b" data-calc inputmode="decimal" value="1000"></label>
+          <label><span>Risk %</span><input id="lc_r" data-calc inputmode="decimal" value="1"></label>
+          <label><span id="lc_sl_l">Stop loss (pips)</span><input id="lc_sl" data-calc inputmode="decimal" value="20"></label>
+          <label><span id="lc_tp_l">Take profit (pips)</span><input id="lc_tp" data-calc inputmode="decimal" value="40"></label>
+          <label id="lc_pv_w" hidden><span>USD per point per 1 lot</span><input id="lc_pv" data-calc inputmode="decimal" value="1"></label>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="small">Lot size</div>
+        <div class="big" id="lc_out">0.05</div>
+        <dl id="lc_dl"></dl>
+        <p class="small" id="lc_note"></p>
+      </div>
+    </div>
+
+    <h3>Placing the order</h3>
+    <table class="stack">
+      <thead><tr><th>Order type</th><th>When to use it</th></tr></thead>
+      <tbody>
+        <tr><td>Market order</td><td>Enter now at the current price</td></tr>
+        <tr><td>Buy limit / Sell limit</td><td>Enter later when price comes back to your level</td></tr>
+        <tr><td>Buy stop / Sell stop</td><td>Enter later when price breaks through a level</td></tr>
+      </tbody>
+    </table>
+    <h3>Pre-trade checklist <span class="cnt" data-cnt="ck4"></span></h3>
+    <ul class="chk" id="ck4"></ul>
+
+    <div class="ex">
+      <h3>Exercises (EUR/USD, USD 10 per pip per lot)</h3>
+      <div class="scroll"><table class="stack" id="lotT">
+        <thead><tr><th>#</th><th>Balance (USD)</th><th>Risk %</th><th>Risk (USD)</th><th>SL (pips)</th><th>Lot size</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <button id="lotC">Check my answers</button> <span class="fb" id="lotF" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section id="step5" class="band">
+  <div class="wrap">
+    <span class="tag">Step 5</span>
+    <h2>Manage the trade</h2>
+    <p class="lede">Once the trade is open, your job is to protect the account and follow the plan, not to stare at every candle. Decide your management rules before entry and write them in the journal.</p>
+    <div class="cols">
+      <div>
+        <h3>Management tools</h3>
+        <ul class="k">
+          <li><strong>Break-even (BE):</strong> when price has moved <strong>1R</strong> in your favour (as far as your stop loss distance), move the SL to your entry price. The trade can no longer lose money.</li>
+          <li><strong>Partial profit:</strong> close part of the position (for example 50%) at the first target and let the rest run to the final TP.</li>
+          <li><strong>Trailing stop:</strong> move the SL behind each new higher low (buys) or lower high (sells) to lock in profit as the trend continues.</li>
+          <li><strong>Early exit:</strong> close the trade before SL if the reason you entered is clearly gone (for example a strong break of structure against you).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What not to do</h3>
+        <ul class="k">
+          <li>Do not move the SL further away.</li>
+          <li>Do not close a winning trade early out of fear when nothing on the chart has changed.</li>
+          <li>Do not hold trades through major news (interest-rate decisions, US jobs report, CPI) unless that is part of your plan.</li>
+          <li>Do not open a revenge trade after a loss.</li>
+        </ul>
+        <h3>After the trade closes</h3>
+        <ol class="k">
+          <li>Take a screenshot of the chart with entry, SL and TP marked.</li>
+          <li>Write the result in your <a href="#journal">journal</a>.</li>
+          <li>Note one thing you did well and one thing to improve.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ex">
+      <h3>Exercises</h3>
+      <div class="q" data-num="1.088" data-show="1.0880 (30 pips in profit = 1R)."><label for="s5_1">1. You bought EUR/USD at 1.0850 with SL 1.0820. At what price do you move to break-even?</label><input id="s5_1"></div>
+      <div class="q" data-num="0.05" data-show="0.05 lots."><label for="s5_2">2. You hold 0.10 lots and take 50% partial profit. How many lots stay open?</label><input id="s5_2"></div>
+      <div class="q" data-kw="profit/win/gain" data-show="The partial profit is kept and the rest closes at zero, so the trade ends in profit."><label for="s5_3">3. Price hits your first target, then pulls back to your entry. With SL at break-even, what is the result?</label><input id="s5_3"></div>
+      <div class="q"><label for="s5_4">4. Write your personal management rule (BE, partials, trailing):</label><textarea id="s5_4"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="nasdaq" class="band">
+  <div class="wrap">
+    <span class="tag">Markets</span>
+    <h2>Trading NASDAQ</h2>
+    <p class="lede">The NASDAQ 100 is an index of the 100 largest non-financial companies on the US Nasdaq exchange, led by tech names such as Apple, Microsoft, Nvidia, Amazon and Meta. Brokers offer it as a CFD under names like <strong>NAS100, US100, USTEC or NDX</strong>. It moves fast and in big ranges, so the same five steps apply, with tighter discipline.</p>
+    <div class="cols">
+      <div>
+        <h3>Key facts</h3>
+        <table class="stack">
+          <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Moves in</td><td>Points (1.0 = one point), not pips</td></tr>
+            <tr><td>Value per point</td><td>Depends on the broker: often USD 1 per point per 1.00 lot. Check your broker's contract specifications</td></tr>
+            <tr><td>Best hours, Curaçao time</td><td>US cash open: 10:30 (Nov to Mar), 09:30 (Apr to Oct). The first 1 to 2 hours are the most active</td></tr>
+            <tr><td>Moves on</td><td>US interest-rate news (Fed), CPI inflation, US jobs report, big tech earnings</td></tr>
+            <tr><td>Typical behaviour</td><td>Strong trends, sharp spikes at the open, gaps over the weekend</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Applying the five steps</h3>
+        <ol class="k">
+          <li><strong>Bias:</strong> daily and H4 structure, plus the overall mood in US stocks.</li>
+          <li><strong>Levels:</strong> previous day high and low, weekly high and low, round numbers (every 100 and 500 points).</li>
+          <li><strong>Entry:</strong> wait 15 minutes after the US open for the first spike to settle, then look for your signal at a level.</li>
+          <li><strong>Risk:</strong> stops are wider in points, so the lot size is smaller. Lot size = Risk in USD ÷ (SL in points × USD per point per 1 lot). Example: risk USD 10, SL 50 points, USD 1 per point per lot = <strong>0.20 lots</strong>.</li>
+          <li><strong>Manage:</strong> move to break-even quickly; NASDAQ can reverse fast.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ex">
+      <h3>Exercises</h3>
+      <div class="q"><label for="nq_1">1. What is the NASDAQ symbol at your broker, and what is the value per point for 1 lot?</label><input id="nq_1"></div>
+      <div class="q" data-num="0.25" data-show="20 ÷ (80 × 1) = 0.25 lots."><label for="nq_2">2. Risk USD 20, SL 80 points, USD 1 per point per lot. Lot size?</label><input id="nq_2"></div>
+      <div class="q" data-show="Any two of: US interest-rate news (Fed), CPI inflation, US jobs report, big tech earnings."><label for="nq_3">3. Name two news events that move the NASDAQ:</label><input id="nq_3"></div>
+    </div>
+  </div>
+</section>
+
+<section id="gold" class="band">
+  <div class="wrap">
+    <span class="tag">Markets</span>
+    <h2>Trading GOLD</h2>
+    <p class="lede">Gold trades against the US dollar as <strong>XAU/USD</strong> (often shown as GOLD). It is one of the most popular and most volatile instruments: it can move USD 20 to 50 or more in a day, so lot sizes must be small.</p>
+    <div class="cols">
+      <div>
+        <h3>Key facts</h3>
+        <table class="stack">
+          <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Contract size</td><td>1 standard lot = 100 ounces at most brokers</td></tr>
+            <tr><td>Value of a move</td><td>A USD 1.00 move in price = USD 100 on 1 lot, USD 10 on 0.10 lot, USD 1 on 0.01 lot</td></tr>
+            <tr><td>"Pips"</td><td>Brokers count them differently (often USD 0.10 = 1 pip). Measure your stop in <strong>dollars of price movement</strong> to avoid confusion</td></tr>
+            <tr><td>Best hours, Curaçao time</td><td>London open and the London + New York overlap</td></tr>
+            <tr><td>Moves on</td><td>US interest rates and the dollar, inflation data, global fear and conflict (gold is a "safe haven")</td></tr>
+            <tr><td>Typical behaviour</td><td>Gold usually moves opposite to the US dollar; sharp spikes on news</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Lot size for gold</h3>
+        <p><strong>Lot size = Risk in USD ÷ (SL in USD of price movement × 100)</strong></p>
+        <p class="muted">Example: risk USD 10. Buy at 2,350.00, SL at 2,345.00 = USD 5 of price movement. Lot size = 10 / (5 × 100) = <strong>0.02 lots</strong>.</p>
+        <h3>Gold tips</h3>
+        <ul class="k">
+          <li>Use round numbers (every USD 10 and 50) as extra levels.</li>
+          <li>Give the stop a little more room than on forex pairs, and lower the lot size to keep the same 1% risk.</li>
+          <li>Avoid entering in the 15 minutes before and after major US news.</li>
+        </ul>
+        <p class="small">The <a href="#lotcalc">lot size calculator</a> in Step 4 has NASDAQ and Gold modes.</p>
+      </div>
+    </div>
+    <div class="ex">
+      <h3>Exercises</h3>
+      <div class="q" data-num="0.02|0.025" data-show="20 ÷ (8 × 100) = 0.025, rounded down to 0.02 lots."><label for="au_1">1. Risk USD 20, SL USD 8 of price movement. Lot size?</label><input id="au_1"></div>
+      <div class="q" data-num="60" data-show="0.05 × 12 × 100 = USD 60."><label for="au_2">2. You hold 0.05 lots and gold rises USD 12. What is your profit?</label><input id="au_2"></div>
+      <div class="q" data-show="Gold is priced in US dollars, so a weaker dollar usually means a higher gold price."><label for="au_3">3. Why does gold often rise when the US dollar falls?</label><textarea id="au_3"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="broker" class="band">
+  <div class="wrap">
+    <span class="tag">Tools</span>
+    <h2>Broker selection</h2>
+    <p class="lede">Your broker holds your money and executes your trades, so choose on safety first and price second. Compare at least two brokers with the checklist below before you deposit.</p>
+    <h3>What to check <span class="cnt" data-cnt="ckb"></span></h3>
+    <ul class="chk" id="ckb"></ul>
+    <p><strong style="color:var(--rose)">Warning signs:</strong> no regulation you can verify, promised or guaranteed returns, pressure to deposit more, bonuses that block withdrawals, or an "account manager" who wants to trade for you.</p>
+    <div class="ex">
+      <h3>Broker comparison</h3>
+      <div class="scroll"><table class="stack" id="brT">
+        <thead><tr><th>Check</th><th>Broker A</th><th>Broker B</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="pair">
+        <div class="q"><label for="br_pick">My chosen broker</label><input id="br_pick"></div>
+        <div class="q"><label for="br_why">Reason</label><input id="br_why"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="telegram" class="band">
+  <div class="wrap">
+    <span class="tag">Community</span>
+    <h2>Telegram channel</h2>
+    <p class="lede">The class Telegram channel is where you receive market updates, trade ideas, class announcements and recordings between lessons. Treat every idea posted there as a lesson to check against your own five steps, not as an order to copy.</p>
+    <div class="cols">
+      <div>
+        <h3>Channel details</h3>
+        <div class="fgrid" style="grid-template-columns:minmax(0,1fr)">
+          <label><span>Channel name</span><input id="tg_name"></label>
+          <label><span>Join link</span><input id="tg_link"></label>
+          <label><span>Admin / contact</span><input id="tg_admin"></label>
+          <label><span>Posting times</span><input id="tg_times"></label>
+        </div>
+      </div>
+      <div>
+        <h3>How to use the channel</h3>
+        <ol class="k">
+          <li>Install Telegram, join with the link above, and turn on notifications for the channel.</li>
+          <li>When a trade idea is posted, check it yourself: Is the bias the same as yours? Is price at a level? Is the R:R at least 1:2?</li>
+          <li>Calculate <strong>your own</strong> lot size for 1% of <strong>your</strong> account. Never copy someone else's lot size.</li>
+          <li>Post your chart and questions in the group so the class learns together.</li>
+          <li>Log every trade you take from the channel in your journal, with the reason you took it.</li>
+        </ol>
+        <h3>Channel rules</h3>
+        <ul class="k">
+          <li>Respect other members; no spam or promotion.</li>
+          <li>Admins never ask for your password, account login or money by private message. Report anyone who does.</li>
+          <li>Past results shared in the channel do not guarantee future results.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="twf" class="band">
+  <div class="wrap">
+    <span class="tag">Next step</span>
+    <h2>Trade with Freedom (TWF)</h2>
+    <p class="lede">Trade with Freedom (TWF) is the next step after this introduction class: ongoing guidance, community and accountability while you build real trading experience. Freedom in trading comes from a fixed process and fixed risk, so you can trade without fear or stress.</p>
+    <div class="cols">
+      <div>
+        <h3>TWF details</h3>
+        <div class="fgrid" style="grid-template-columns:minmax(0,1fr)">
+          <label><span>What is included</span><input id="tw_inc"></label>
+          <label><span>Schedule (live sessions, reviews)</span><input id="tw_sched"></label>
+          <label><span>Membership fee / terms</span><input id="tw_fee"></label>
+          <label><span>How to join</span><input id="tw_join"></label>
+          <label><span>Contact</span><input id="tw_contact"></label>
+        </div>
+      </div>
+      <div>
+        <h3>The TWF mindset</h3>
+        <ul class="k">
+          <li><strong>Process over profit:</strong> judge a trade by whether you followed the five steps, not only by whether it won.</li>
+          <li><strong>Small and steady:</strong> 1% risk per trade keeps you in the game long enough to improve.</li>
+          <li><strong>Patience:</strong> no setup means no trade. Sitting out is a position.</li>
+          <li><strong>Ownership:</strong> you make your own decisions and keep your own journal.</li>
+          <li><strong>Community:</strong> share charts, ask questions, review trades together.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ex">
+      <h3>My TWF goals</h3>
+      <div class="scroll"><table class="stack" id="goalT">
+        <thead><tr><th>Goal</th><th>Target</th><th>By date</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="band">
+  <div class="wrap">
+    <span class="tag">Your rules</span>
+    <h2>Trading plan</h2>
+    <p class="lede">Your trading plan is the set of rules you write once and follow every day; your journal is the record that shows whether you followed them. Fill in the plan now and review it every month.</p>
+    <div class="fgrid" id="planG"></div>
+    <h3>Daily routine <span class="cnt" data-cnt="ckd"></span></h3>
+    <ul class="chk" id="ckd"></ul>
+    <button class="sm" id="ckdR">Clear today's ticks</button>
+  </div>
+</section>
+
+<section id="journal" class="band">
+  <div class="wrap">
+    <span class="tag">Your record</span>
+    <h2>Trade journal</h2>
+    <p class="muted">R:R works itself out from entry, SL and TP. Enter the result in USD (negative for a loss) and the monthly review below fills in.</p>
+    <div class="scroll"><table id="jt">
+      <thead><tr><th>#</th><th>Date</th><th>Market</th><th>Buy / Sell</th><th>Bias</th><th>Level</th><th>Entry signal</th><th>Entry</th><th>SL</th><th>TP</th><th>Lot</th><th>R:R</th><th>Result (USD)</th><th>Followed plan?</th><th>Lesson</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <button id="jAdd">Add a row</button> <button id="jDel" class="sm">Remove last empty row</button>
+
+    <h3>Monthly review</h3>
+    <div class="stats" id="rev"></div>
+    <div class="pair">
+      <div class="q"><label for="rv_mist">My most common mistake</label><textarea id="rv_mist"></textarea></div>
+      <div class="q"><label for="rv_change">One change for next month</label><textarea id="rv_change"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="key" class="band">
+  <div class="wrap">
+    <h2>Answer key</h2>
+    <p class="muted">Try the exercises first: each one has its own Check button. The full key is here for review.</p>
+    <details>
+      <summary>Show the full answer key</summary>
+      <p><strong>What is forex trading:</strong> 1. Base GBP, quote USD. 2. Buy. 3. 30 pips. 4. 50 pips, down. 5. USD 250 of margin (50,000 ÷ 200).</p>
+      <div class="cols">
+        <div><p><strong>Step 3: SL and TP</strong></p>
+          <table><thead><tr><th>#</th><th>SL pips</th><th>TP pips</th><th>R:R</th><th>Take it?</th></tr></thead>
+          <tbody><tr><td>1</td><td>30</td><td>90</td><td>1:3</td><td>Yes</td></tr><tr><td>2</td><td>25</td><td>40</td><td>1:1.6</td><td>No, below 1:2</td></tr><tr><td>3</td><td>40</td><td>120</td><td>1:3</td><td>Yes</td></tr></tbody></table></div>
+        <div><p><strong>Step 4: Lot sizes</strong></p>
+          <table><thead><tr><th>#</th><th>Risk (USD)</th><th>Lot size</th></tr></thead>
+          <tbody><tr><td>1</td><td>50</td><td>0.20</td></tr><tr><td>2</td><td>40</td><td>0.10</td></tr><tr><td>3</td><td>5</td><td>0.05</td></tr></tbody></table></div>
+      </div>
+      <p><strong>Step 5:</strong> 1. 1.0880 (30 pips in profit = 1R). 2. 0.05 lots. 3. The partial profit is kept and the rest closes at zero, so the trade ends in profit.</p>
+      <p><strong>NASDAQ:</strong> 2. 20 ÷ (80 × 1) = 0.25 lots.</p>
+      <p><strong>GOLD:</strong> 1. 20 ÷ (8 × 100) = 0.025, rounded <strong>down</strong> to 0.02 lots. 2. 0.05 × 12 × 100 = USD 60. 3. Gold is priced in US dollars, so a weaker dollar usually means a higher gold price.</p>
+    </details>
+  </div>
+</section>
+
+<section id="glossary" class="band">
+  <div class="wrap">
+    <h2>Glossary</h2>
+    <label for="gq" class="small">Search the glossary</label>
+    <input id="gq" data-calc type="search" placeholder="e.g. spread">
+    <table class="stack" id="glT"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p>Forex Introduction Workbook · Marvin Sambo. Education, not financial advice. Trading with leverage carries a high risk of loss.</p>
+  <button class="sm" id="rst">Clear all my answers</button>
+</div></footer>
+
+<dialog id="dlg"><p id="dlgT">Clear every answer in this workbook? This cannot be undone.</p><div class="acts"><button class="pri" id="dlgY">Clear everything</button><button id="dlgN">Cancel</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="saved" data-own>{}</script>
+<script data-own>
+{
+/* ---------- capture a clean copy of this page for downloads ---------- */
+const SRC = (() => {
+  const c = document.documentElement.cloneNode(true);
+  c.querySelectorAll('script:not([data-own]),link:not([data-own]),style:not([data-own]),iframe').forEach(e => e.remove());
+  c.querySelectorAll('[data-l]').forEach(e => e.removeAttribute('data-l'));
+  c.removeAttribute('data-theme');
+  return '<!DOCTYPE html>\n' + c.outerHTML;
+})();
+
+const $ = i => document.getElementById(i);
+const qa = (s, r = document) => [...r.querySelectorAll(s)];
+const KEY = 'fx-workbook-v1';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const m = String(v ?? '').replace(/,/g, '').match(/-?\d*\.?\d+/); return m ? parseFloat(m[0]) : null; };
+const near = (a, b) => a != null && Math.abs(a - b) <= 1e-6 + Math.abs(b) * 1e-3;
+const fmt = (n, d = 2) => n.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); };
+
+/* ---------- state ---------- */
+let S = {f: {}, j: [], t: 0};
+try { const e = JSON.parse($('saved').textContent || '{}'); if (e && e.f) S = e; } catch (e) {}
+try { const l = JSON.parse(localStorage.getItem(KEY)); if (l && l.f && (l.t || 0) >= (S.t || 0)) S = l; } catch (e) {}
+const hot = window.claude?.hot;
+if (hot?.data?.f && (hot.data.t || 0) >= (S.t || 0)) S = hot.data;
+hot?.snapshot?.(() => S);
+if (!Array.isArray(S.j)) S.j = [];
+while (S.j.length < 10) S.j.push({});
+let saveT;
+const save = () => { S.t = Date.now(); clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+
+/* ---------- data ---------- */
+const SESS = [
+  ['Sydney / Tokyo (Asia)', [19, 4], [19, 4], 'Quieter, ranges'],
+  ['London', [4, 13], [3, 12], 'Big moves, trend starts'],
+  ['New York', [9, 18], [8, 17], 'High volume, news'],
+  ['London + New York overlap', [9, 13], [8, 12], 'Most volatile part of the day']
+];
+const CK1 = ['Weekly trend direction noted', 'Daily trend direction noted', 'H4 agrees with the daily (or I wait)', 'Checked the economic calendar for high-impact news today', 'Bias written down before opening any lower timeframe'];
+const CK4 = ['Bias, level and entry signal all agree', 'SL and TP set on the order', 'R:R at least 1:2', 'Lot size calculated for 1% risk', 'No high-impact news in the next 30 minutes'];
+const CKB = [
+  ['Regulation', 'licensed by a recognised regulator (for example FCA UK, ASIC Australia, CySEC Cyprus). Look up the licence number on the regulator\'s own website.'],
+  ['Client funds', 'kept in segregated accounts, with negative balance protection.'],
+  ['Costs', 'spreads on EUR/USD, NASDAQ and GOLD, plus any commission per lot and overnight (swap) fees.'],
+  ['Instruments', 'offers forex, NASDAQ (NAS100 / US100) and GOLD (XAU/USD).'],
+  ['Platform', 'MetaTrader 4, MetaTrader 5, cTrader or TradingView, on desktop and phone.'],
+  ['Minimum lot and deposit', 'allows 0.01 lots and a small starting deposit.'],
+  ['Deposits and withdrawals', 'methods that work from Curaçao, fees, and how long withdrawals take.'],
+  ['Support', 'reachable by chat or WhatsApp in a language you speak.'],
+  ['Leverage', 'high leverage is not a benefit for beginners; your risk rules matter more.']
+];
+const CKD = ['Check the economic calendar', 'Set bias on weekly, daily and H4', 'Mark support and resistance', 'Set price alerts at my levels', 'Trade only setups that meet all five steps', 'Fill in the journal'];
+const MK = ['EUR/USD', 'GBP/USD', 'USD/JPY', 'NASDAQ (NAS100)', 'GOLD (XAU/USD)'];
+const RR = [
+  {m: 'GBP/USD', d: 'Buy', e: '1.2650', sl: '1.2620', tp: '1.2740', a: [30, 90, 3, 'y']},
+  {m: 'EUR/USD', d: 'Sell', e: '1.0900', sl: '1.0925', tp: '1.0860', a: [25, 40, 1.6, 'n']},
+  {m: 'USD/JPY', d: 'Buy', e: '149.50', sl: '149.10', tp: '150.70', a: [40, 120, 3, 'y']}
+];
+const LOTS = [{b: '5,000', r: '1%', sl: 25, a: [50, 0.2]}, {b: '2,000', r: '2%', sl: 40, a: [40, 0.1]}, {b: '500', r: '1%', sl: 10, a: [5, 0.05]}];
+const BR = ['Regulator and licence number', 'Licence verified on regulator\'s site (Y/N)', 'EUR/USD spread (pips)', 'NASDAQ spread (points)', 'GOLD spread (USD)', 'Commission per lot (USD)', 'Platform', 'Minimum deposit (USD)', 'Withdrawal method and time', 'Demo account available (Y/N)'];
+const GOALS = [['Demo trades following the plan', '20'], ['Journal completed for every trade', '100%'], ['Move to a live account', ''], ['Personal goal', '']];
+const PLAN = ['Why I trade (my goal)', 'Markets I trade', 'Sessions / hours I trade (Curaçao time)', 'Timeframes for bias / levels / entry', 'My entry signals', 'Risk per trade (%)', 'Maximum trades per day', 'Daily stop (stop trading after ...)', 'Minimum R:R', 'Management rule (BE, partials, trailing)', 'News rule', 'When I review my journal'];
+const GLOS = [
+  ['Ask / Bid', 'The price you buy at / the price you sell at'], ['Bias', 'The direction you plan to trade: buy, sell or no trade'], ['Break-even (BE)', 'Stop loss moved to the entry price'],
+  ['Break of structure (BOS)', 'Price breaking the last swing high or low, a sign of a possible trend change'], ['CFD', 'Contract for difference: trading the price of an index or commodity without owning it'],
+  ['Drawdown', 'How far the account has fallen from its highest point'], ['Leverage', 'Borrowed buying power from the broker, for example 1:100'], ['Lot', 'Trade size: 1.00 standard, 0.10 mini, 0.01 micro'],
+  ['Margin', 'Money set aside by the broker to keep a trade open'], ['Pip', 'Smallest standard price step: 0.0001 on most pairs, 0.01 on JPY pairs'], ['R (1R)', 'The amount you risk on a trade; a 2R win is twice your risk'],
+  ['Spread', 'Difference between ask and bid; the broker\'s cost'], ['Swap', 'Overnight fee or credit for holding a trade past the daily close']
+];
+const JC = [
+  {k: 'date', l: 'Date', t: 'date', w: 140}, {k: 'mkt', l: 'Market', w: 100}, {k: 'side', l: 'Buy / Sell', o: ['', 'Buy', 'Sell'], w: 90}, {k: 'bias', l: 'Bias', w: 80}, {k: 'lvl', l: 'Level', w: 90},
+  {k: 'sig', l: 'Entry signal', w: 110}, {k: 'e', l: 'Entry', n: 1, w: 90}, {k: 'sl', l: 'SL', n: 1, w: 90}, {k: 'tp', l: 'TP', n: 1, w: 90}, {k: 'lot', l: 'Lot', n: 1, w: 70},
+  {k: 'rr', l: 'R:R', auto: 1, w: 64}, {k: 'res', l: 'Result (USD)', n: 1, w: 100}, {k: 'fp', l: 'Followed plan?', o: ['', 'Y', 'N'], w: 80}, {k: 'les', l: 'Lesson', w: 180}
+];
+
+/* ---------- render static structures ---------- */
+const chk = (id, items) => { $(id).innerHTML = items.map((t, i) => { const [a, b] = Array.isArray(t) ? t : [t]; return `<li><label><input type="checkbox" id="${id}_${i}"><span>${b ? `<strong>${a}:</strong> ${b}` : a}</span></label></li>`; }).join(''); };
+chk('ck1', CK1); chk('ck4', CK4); chk('ckb', CKB); chk('ckd', CKD);
+
+$('sess').tBodies[0].innerHTML = SESS.map(s => `<tr><td>${s[0]}</td><td class="c">${String(s[1][0]).padStart(2, '0')}:00 to ${String(s[1][1]).padStart(2, '0')}:00</td><td class="c">${String(s[2][0]).padStart(2, '0')}:00 to ${String(s[2][1]).padStart(2, '0')}:00</td><td>${s[3]}</td></tr>`).join('');
+
+const sel = (id, opts, lab) => `<select id="${id}" aria-label="${esc(lab)}">${opts.map(o => `<option value="${o}">${o || '—'}</option>`).join('')}</select>`;
+$('biasT').tBodies[0].innerHTML = MK.map((m, i) => `<tr><td>${m}</td>${['w', 'd', 'h'].map((tf, j) => `<td>${sel(`b_${i}_${tf}`, ['', 'Up', 'Down', 'Range'], `${m} ${['weekly', 'daily', 'H4'][j]} trend`)}</td>`).join('')}<td>${sel(`b_${i}_b`, ['', 'Buy', 'Sell', 'No trade'], `${m} my bias`)}</td><td class="small" id="b_${i}_hint"></td></tr>`).join('');
+
+$('lvlT').tBodies[0].innerHTML = ['EUR/USD', 'GBP/USD', 'NASDAQ', 'GOLD'].map((m, i) => `<tr><td>${m}</td>${['Resistance zone 1', 'Resistance zone 2', 'Support zone 1', 'Support zone 2', 'Timeframe used'].map((c, j) => `<td><input id="l_${i}_${j}" aria-label="${m} ${c}"></td>`).join('')}</tr>`).join('');
+
+$('rrT').tBodies[0].innerHTML = RR.map((r, i) => `<tr><td>${i + 1}</td><td>${r.m}</td><td>${r.d}</td><td>${r.e}</td><td>${r.sl}</td><td>${r.tp}</td>${['sl', 'tp', 'rr'].map(k => `<td><input id="rr_${i}_${k}" inputmode="decimal" aria-label="Trade ${i + 1} ${k === 'rr' ? 'R:R' : k.toUpperCase() + ' pips'}" ${k === 'rr' ? 'placeholder="1:?"' : ''}></td>`).join('')}<td>${sel(`rr_${i}_y`, ['', 'Y', 'N'], `Trade ${i + 1} take it`)}</td></tr>`).join('')
+  + `<tr><td>4</td><td><input id="rr_o_m" aria-label="Your trade market" placeholder="Your own"></td><td>${sel('rr_o_d', ['', 'Buy', 'Sell'], 'Your trade direction')}</td>${['e', 'sl', 'tp'].map(k => `<td><input id="rr_o_${k}" inputmode="decimal" aria-label="Your trade ${k}"></td>`).join('')}<td id="rr_o_slp"></td><td id="rr_o_tpp"></td><td id="rr_o_rr"></td><td id="rr_o_y"></td></tr>`;
+
+$('lotT').tBodies[0].innerHTML = LOTS.map((r, i) => `<tr><td>${i + 1}</td><td>${r.b}</td><td>${r.r}</td><td><input id="lt_${i}_r" inputmode="decimal" aria-label="Exercise ${i + 1} risk USD"></td><td>${r.sl}</td><td><input id="lt_${i}_l" inputmode="decimal" aria-label="Exercise ${i + 1} lot size"></td></tr>`).join('')
+  + `<tr><td>4</td><td><input id="lt_o_b" inputmode="decimal" aria-label="Your balance" placeholder="Your account"></td><td><input id="lt_o_p" inputmode="decimal" aria-label="Your risk %" placeholder="1"></td><td id="lt_o_r"></td><td><input id="lt_o_sl" inputmode="decimal" aria-label="Your SL pips"></td><td id="lt_o_l"></td></tr>`;
+
+$('brT').tBodies[0].innerHTML = `<tr><td>Broker name</td><td><input id="br_a_n" aria-label="Broker A name"></td><td><input id="br_b_n" aria-label="Broker B name"></td></tr>` + BR.map((c, i) => `<tr><td>${esc(c)}</td><td><input id="br_a_${i}" aria-label="Broker A ${esc(c)}"></td><td><input id="br_b_${i}" aria-label="Broker B ${esc(c)}"></td></tr>`).join('');
+
+$('goalT').tBodies[0].innerHTML = GOALS.map((g, i) => `<tr><td>${g[0]}</td><td>${g[1] || `<input id="g_${i}_t" aria-label="${g[0]} target">`}</td><td><input type="date" id="g_${i}_d" aria-label="${g[0]} by date"></td></tr>`).join('');
+
+$('planG').innerHTML = PLAN.map((p, i) => `<label><span>${esc(p)}</span><textarea id="p_${i}" rows="2" style="min-height:56px"></textarea></label>`).join('');
+
+const drawGlos = () => { const q = $('gq').value.trim().toLowerCase(); $('glT').tBodies[0].innerHTML = GLOS.filter(g => !q || (g[0] + ' ' + g[1]).toLowerCase().includes(q)).map(g => `<tr><td><strong>${g[0]}</strong></td><td>${esc(g[1])}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">No match.</td></tr>'; };
+drawGlos();
+
+$('bars').innerHTML = [1, 2, 5, 10].map(p => { const left = 100 * (1 - p / 100) ** 10; return `<div class="${p === 1 ? 'hi' : ''}"><span>${p}% per trade</span><i style="width:${left}%"></i><em>${left.toFixed(0)}%</em></div>`; }).join('');
+
+/* journal */
+const drawJ = () => {
+  $('jt').tBodies[0].innerHTML = S.j.map((r, i) => `<tr><td>${i + 1}</td>${JC.map(c => {
+    const id = `j_${i}_${c.k}`, lab = `Trade ${i + 1} ${c.l}`;
+    if (c.auto) return `<td id="${id}" class="c"></td>`;
+    if (c.o) return `<td style="min-width:${c.w}px"><select id="${id}" data-r="${i}" data-k="${c.k}" aria-label="${lab}">${c.o.map(o => `<option${r[c.k] === o ? ' selected' : ''} value="${o}">${o || '—'}</option>`).join('')}</select></td>`;
+    return `<td style="min-width:${c.w}px"><input id="${id}" data-r="${i}" data-k="${c.k}" aria-label="${lab}" ${c.t ? `type="${c.t}"` : ''} ${c.n ? 'inputmode="decimal"' : ''} value="${esc(r[c.k])}"></td>`;
+  }).join('')}</tr>`).join('');
+  calcJ();
+};
+
+/* ---------- apply saved values ---------- */
+const fields = () => qa('input[id],select[id],textarea[id]').filter(e => !e.dataset.r);
+const apply = () => fields().forEach(e => { if (!(e.id in S.f)) return; if (e.type === 'checkbox') e.checked = !!S.f[e.id]; else e.value = S.f[e.id]; });
+drawJ(); apply();
+
+/* ---------- exercises: check / show ---------- */
+qa('.q').forEach(q => {
+  const d = q.dataset, inp = q.querySelector('input:not([type=checkbox]),textarea');
+  if (!inp || (!d.num && !d.kw && !d.show)) return;
+  const line = document.createElement('div'); line.className = 'line';
+  inp.replaceWith(line); line.append(inp);
+  const fb = document.createElement('span'); fb.className = 'fb'; fb.setAttribute('aria-live', 'polite');
+  const sh = document.createElement('div'); sh.className = 'show'; sh.hidden = true; sh.textContent = d.show || '';
+  if (d.num || d.kw) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sm'; b.textContent = 'Check';
+    b.onclick = () => {
+      const v = inp.value.trim().toLowerCase();
+      if (!v) { fb.className = 'fb'; fb.textContent = 'Write an answer first.'; return; }
+      let ok = true;
+      if (d.num) ok = d.num.split('|').some(a => near(num(v), +a));
+      if (d.kw) ok = ok && d.kw.split(' ').every(g => g.split('/').some(w => v.includes(w)));
+      fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.textContent = ok ? 'Correct' : 'Not quite. Try again, or show the answer.';
+    };
+    line.append(b);
+  }
+  if (d.show) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sm'; b.textContent = d.num || d.kw ? 'Show answer' : 'Show a model answer';
+    b.onclick = () => { sh.hidden = !sh.hidden; b.textContent = sh.hidden ? (d.num || d.kw ? 'Show answer' : 'Show a model answer') : 'Hide'; };
+    line.append(b);
+  }
+  line.append(fb); q.append(sh);
+});
+
+/* ---------- live calculations ---------- */
+const pipF = m => /jpy/i.test(m) ? 100 : /xau|gold|nas|us100|ustec|ndx/i.test(m) ? 1 : 10000;
+const unit = m => /xau|gold/i.test(m) ? 'USD' : /nas|us100|ustec|ndx/i.test(m) ? 'pts' : 'pips';
+
+function calcPip() {
+  const a = num($('pc_a').value), b = num($('pc_b').value), f = $('pc_t').value === '2' ? 100 : 10000;
+  if (a == null || b == null) { $('pc_out').textContent = '—'; $('pc_dir').textContent = '—'; $('pc_val').textContent = '—'; return; }
+  const p = Math.round((b - a) * f * 10) / 10;
+  $('pc_out').textContent = `${fmt(Math.abs(p), Number.isInteger(p) ? 0 : 1)} pips`;
+  $('pc_dir').textContent = p > 0 ? 'Up' : p < 0 ? 'Down' : 'No change';
+  $('pc_val').textContent = f === 100 ? 'Depends on the exchange rate (JPY pairs)' : `USD ${fmt(Math.abs(p) * 10, 0)} (pairs ending in USD)`;
+}
+
+function calcBias() {
+  MK.forEach((m, i) => {
+    const d = $(`b_${i}_d`).value, h = $(`b_${i}_h`).value, b = $(`b_${i}_b`).value, el = $(`b_${i}_hint`);
+    let t = '', c = '';
+    if (d && h) {
+      const want = d === h ? (d === 'Up' ? 'Buy' : d === 'Down' ? 'Sell' : 'No trade') : 'No trade';
+      t = d === h ? (d === 'Range' ? 'Range: trade edges or stay out' : `D1 and H4 agree: look to ${want.toLowerCase()}`) : 'D1 and H4 disagree: wait';
+      if (b) { const ok = b === want || (d === h && d === 'Range'); c = ok ? 'ok' : 'bad'; if (!ok) t += ` (you chose ${b})`; }
+    }
+    el.textContent = t; el.className = 'small ' + c;
+  });
+}
+
+function calcRR() {
+  const m = $('rr_o_m').value, d = $('rr_o_d').value, e = num($('rr_o_e').value), sl = num($('rr_o_sl').value), tp = num($('rr_o_tp').value), f = pipF(m), u = unit(m);
+  const set = (id, t, c = '') => { $(id).textContent = t; $(id).className = c; };
+  if (e == null || sl == null || tp == null) { ['rr_o_slp', 'rr_o_tpp', 'rr_o_rr', 'rr_o_y'].forEach(i => set(i, '')); return; }
+  const s = Math.abs(e - sl) * f, t = Math.abs(tp - e) * f, r = s ? t / s : 0;
+  const wrong = d && ((d === 'Buy' && (sl >= e || tp <= e)) || (d === 'Sell' && (sl <= e || tp >= e)));
+  set('rr_o_slp', `${fmt(s, 1)} ${u}`); set('rr_o_tpp', `${fmt(t, 1)} ${u}`); set('rr_o_rr', `1:${fmt(r, 1)}`);
+  set('rr_o_y', wrong ? 'Check SL/TP side' : r >= 2 ? 'Yes' : 'No, below 1:2', wrong || r < 2 ? 'bad' : 'ok');
+}
+
+function calcLotRow() {
+  const b = num($('lt_o_b').value), p = num($('lt_o_p').value) ?? 1, sl = num($('lt_o_sl').value);
+  if (b == null) { $('lt_o_r').textContent = ''; $('lt_o_l').textContent = ''; return; }
+  const r = b * p / 100; $('lt_o_r').textContent = `USD ${fmt(r)}`;
+  $('lt_o_l').textContent = sl ? `${fmt(Math.floor(r / (sl * 10) * 100) / 100)} lots` : '';
+}
+
+let MODE = S.f.lc_mode || 'fx';
+const MODES = {fx: {sl: 'Stop loss (pips)', tp: 'Take profit (pips)', v: 10, u: 'pips'}, nas: {sl: 'Stop loss (points)', tp: 'Take profit (points)', u: 'points'}, xau: {sl: 'Stop loss (USD of price movement)', tp: 'Take profit (USD of price movement)', v: 100, u: 'USD of movement'}};
+function calcLot() {
+  const M = MODES[MODE];
+  qa('#lotcalc .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === MODE));
+  $('lc_sl_l').textContent = M.sl; $('lc_tp_l').textContent = M.tp; $('lc_pv_w').hidden = MODE !== 'nas';
+  const b = num($('lc_b').value), r = num($('lc_r').value), sl = num($('lc_sl').value), tp = num($('lc_tp').value), v = MODE === 'nas' ? num($('lc_pv').value) : M.v;
+  const dl = $('lc_dl');
+  if (!b || !r || !sl || !v) { $('lc_out').textContent = '—'; dl.innerHTML = ''; $('lc_note').textContent = 'Fill in balance, risk and stop loss.'; return; }
+  const risk = b * r / 100, raw = risk / (sl * v), lot = Math.floor(raw * 100 + 1e-9) / 100, real = lot * sl * v;
+  $('lc_out').textContent = fmt(lot);
+  const rows = [['Risk in USD', `USD ${fmt(risk)}`], ['Exact size', `${raw.toFixed(3)} lots`], ['If SL is hit', `− USD ${fmt(real)}`]];
+  if (tp) rows.push(['If TP is hit', `+ USD ${fmt(lot * tp * v)}`], ['R:R', `1:${fmt(tp / sl, 1)}`]);
+  dl.innerHTML = rows.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+  const notes = [];
+  if (lot < 0.01) notes.push('Below the minimum 0.01 lot: widen your account or tighten your stop.');
+  else if (raw - lot > 1e-9) notes.push('Rounded down to 0.01 lots so you never risk more than planned.');
+  if (r > 2) notes.push('Above the 2% maximum in your risk rules.');
+  if (tp && tp / sl < 2) notes.push('R:R is below 1:2: skip this trade.');
+  $('lc_note').textContent = notes.join(' ');
+  $('lc_note').className = 'small' + (r > 2 || (tp && tp / sl < 2) ? ' bad' : '');
+}
+
+function calcJ() {
+  S.j.forEach((r, i) => {
+    const e = num(r.e), sl = num(r.sl), tp = num(r.tp), c = $(`j_${i}_rr`);
+    if (c) c.textContent = e != null && sl != null && tp != null && e !== sl ? `1:${fmt(Math.abs(tp - e) / Math.abs(e - sl), 1)}` : '';
+  });
+  const done = S.j.filter(r => num(r.res) != null), w = done.filter(r => num(r.res) > 0).length, l = done.filter(r => num(r.res) < 0).length;
+  const net = done.reduce((a, r) => a + num(r.res), 0);
+  const rrs = S.j.map(r => { const e = num(r.e), sl = num(r.sl), tp = num(r.tp); return e != null && sl != null && tp != null && e !== sl ? Math.abs(tp - e) / Math.abs(e - sl) : null; }).filter(x => x != null);
+  const fp = S.j.filter(r => r.fp), fy = fp.filter(r => r.fp === 'Y').length;
+  const st = [
+    ['Total trades', done.length], ['Wins / losses', `${w} / ${l}`], ['Win rate', done.length ? `${Math.round(w / done.length * 100)}%` : '—'],
+    ['Average R:R', rrs.length ? `1:${fmt(rrs.reduce((a, b) => a + b, 0) / rrs.length, 1)}` : '—'],
+    ['Net result', done.length ? `${net < 0 ? '−' : ''}USD ${fmt(Math.abs(net))}` : '—', done.length ? (net >= 0 ? 'pos' : 'neg') : ''],
+    ['Followed the plan', fp.length ? `${Math.round(fy / fp.length * 100)}%` : '—']
+  ];
+  $('rev').innerHTML = st.map(s => `<div class="${s[2] || ''}"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('');
+}
+
+function counts() { qa('[data-cnt]').forEach(c => { const b = qa(`#${c.dataset.cnt} input`); c.textContent = `${b.filter(x => x.checked).length} of ${b.length}`; }); }
+
+function progress() {
+  const f = fields().filter(e => !e.hasAttribute('data-calc'));
+  const filled = f.filter(e => e.type === 'checkbox' ? e.checked : e.value.trim()).length + S.j.filter(r => Object.values(r).some(v => v)).length;
+  const p = Math.round(filled / (f.length + 10) * 100);
+  $('meter').style.width = Math.min(100, p) + '%'; $('pct').textContent = `${Math.min(100, p)}% filled in`;
+}
+
+function sessNow() {
+  const d = new Date(Date.now() - 4 * 3600e3), h = d.getUTCHours() + d.getUTCMinutes() / 60, mo = d.getUTCMonth(), dow = d.getUTCDay();
+  const winter = mo >= 10 || mo <= 2, col = winter ? 1 : 2;
+  const closed = dow === 6 || (dow === 0 && h < 17) || (dow === 5 && h >= 17);
+  const open = closed ? [] : SESS.map((s, i) => { const [a, b] = s[col]; return (a < b ? h >= a && h < b : h >= a || h < b) ? i : -1; }).filter(i => i >= 0);
+  qa('#sess tbody tr').forEach((tr, i) => tr.classList.toggle('now', open.includes(i)));
+  const hm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+  const names = open.filter(i => i !== 3).map(i => SESS[i][0].split(' (')[0]);
+  $('now').innerHTML = `<b>${hm}</b><span>in Curaçao now · ${closed ? 'the forex market is closed for the weekend.' : names.length ? `${names.join(' and ')} ${names.length > 1 ? 'are' : 'is'} open${open.includes(3) ? ', and it is the busy London + New York overlap.' : '.'}` : 'between sessions.'} Using ${winter ? 'Nov to Mar' : 'Apr to Oct'} hours.</span>`;
+}
+
+const all = () => { calcPip(); calcBias(); calcRR(); calcLotRow(); calcLot(); calcJ(); counts(); progress(); };
+
+/* prefill calc balance from student balance */
+if (!S.f.lc_b && num(S.f.sd_bal)) $('lc_b').value = num(S.f.sd_bal);
+all(); sessNow(); setInterval(sessNow, 60000);
+
+/* ---------- events ---------- */
+const onField = ev => {
+  const e = ev.target; if (!e.id) return;
+  if (e.dataset.r) { S.j[+e.dataset.r][e.dataset.k] = e.value; }
+  else if (e.id === 'gq') { drawGlos(); return; }
+  else S.f[e.id] = e.type === 'checkbox' ? e.checked : e.value;
+  save(); all();
+};
+document.addEventListener('input', onField); document.addEventListener('change', onField);
+
+qa('#lotcalc .seg button').forEach(b => b.onclick = () => {
+  MODE = b.dataset.m; S.f.lc_mode = MODE;
+  const def = {fx: [20, 40], nas: [50, 100], xau: [5, 10]}[MODE];
+  $('lc_sl').value = def[0]; $('lc_tp').value = def[1]; S.f.lc_sl = String(def[0]); S.f.lc_tp = String(def[1]);
+  save(); calcLot();
+});
+
+const mark = (id, ok) => { const td = $(id).closest('td'); td.classList.remove('ok', 'bad'); td.classList.add(ok ? 'ok' : 'bad'); return ok; };
+$('rrC').onclick = () => {
+  let n = 0, t = 0;
+  RR.forEach((r, i) => {
+    const rr = $(`rr_${i}_rr`).value, rv = num(rr.includes(':') ? rr.split(':')[1] : rr);
+    [[`rr_${i}_sl`, near(num($(`rr_${i}_sl`).value), r.a[0])], [`rr_${i}_tp`, near(num($(`rr_${i}_tp`).value), r.a[1])], [`rr_${i}_rr`, rv != null && Math.abs(rv - r.a[2]) < 0.06], [`rr_${i}_y`, $(`rr_${i}_y`).value.toLowerCase() === r.a[3]]].forEach(([id, ok]) => { t++; if (mark(id, ok)) n++; });
+  });
+  $('rrF').className = 'fb ' + (n === t ? 'ok' : 'bad'); $('rrF').textContent = `${n} of ${t} correct`;
+};
+$('lotC').onclick = () => {
+  let n = 0, t = 0;
+  LOTS.forEach((r, i) => { [[`lt_${i}_r`, near(num($(`lt_${i}_r`).value), r.a[0])], [`lt_${i}_l`, near(num($(`lt_${i}_l`).value), r.a[1])]].forEach(([id, ok]) => { t++; if (mark(id, ok)) n++; }); });
+  $('lotF').className = 'fb ' + (n === t ? 'ok' : 'bad'); $('lotF').textContent = `${n} of ${t} correct`;
+};
+
+$('jAdd').onclick = () => { S.j.push({}); save(); drawJ(); progress(); $(`j_${S.j.length - 1}_date`).focus(); };
+$('jDel').onclick = () => { const r = S.j[S.j.length - 1]; if (S.j.length > 1 && !Object.values(r).some(v => v)) { S.j.pop(); save(); drawJ(); progress(); } else toast('The last row has entries, so it was kept.'); };
+$('ckdR').onclick = () => { qa('#ckd input').forEach(c => { c.checked = false; S.f[c.id] = false; }); save(); counts(); progress(); };
+
+$('rst').onclick = () => $('dlg').showModal?.();
+$('dlgN').onclick = () => $('dlg').close();
+$('dlgY').onclick = () => { S = {f: {}, j: [], t: Date.now()}; while (S.j.length < 10) S.j.push({}); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} fields().forEach(e => { if (e.type === 'checkbox') e.checked = false; else if (!e.hasAttribute('data-calc')) e.value = ''; }); drawJ(); qa('.fb').forEach(f => { f.textContent = ''; f.className = 'fb'; }); qa('td.ok,td.bad').forEach(t => t.classList.remove('ok', 'bad')); all(); $('dlg').close(); toast('All answers cleared.'); };
+
+/* ---------- export ---------- */
+function asText() {
+  const out = ['FOREX INTRODUCTION WORKBOOK', ''];
+  qa('section.band').forEach(s => {
+    const lines = [];
+    qa('input[id],select[id],textarea[id]', s).filter(e => !e.dataset.r && !e.hasAttribute('data-calc')).forEach(e => {
+      const v = e.type === 'checkbox' ? (e.checked ? 'done' : '') : e.value.trim(); if (!v) return;
+      const l = e.getAttribute('aria-label') || e.labels?.[0]?.textContent.trim().replace(/\s+/g, ' ') || e.id;
+      lines.push(`- ${l}: ${v}`);
+    });
+    if (s.id === 'journal') S.j.forEach((r, i) => { if (Object.values(r).some(v => v)) lines.push(`- Trade ${i + 1}: ` + JC.filter(c => !c.auto && r[c.k]).map(c => `${c.l} ${r[c.k]}`).join(', ')); });
+    if (lines.length) out.push((s.querySelector('h2')?.textContent || s.id).toUpperCase(), ...lines, '');
+  });
+  return out.join('\n');
+}
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText(asText()); toast('Your answers are copied. Paste them into a message or document.'); } catch (e) { toast('Copy was blocked by this browser.'); } };
+
+const fname = () => `Forex Workbook${S.f.sd_name ? ' - ' + S.f.sd_name.replace(/[^\w .-]/g, '').trim() : ''}.html`;
+const build = () => SRC.replace(/(<script type="application\/json" id="saved" data-own="">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(S).replace(/</g, '\\u003c') + b);
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+let DL = null;
+async function download() {
+  const html = build();
+  if (DL) {
+    try { await DL.save({filename: fname(), data: html}); toast('Saved. Open the file in any browser to keep working.'); }
+    catch (e) { if (e?.code === 'declined') return; if (e?.code === 'rate_limited') toast('A save is already open. Try again in a moment.'); else toast('This view cannot save files. Use Copy my answers instead.'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'})); a.download = fname();
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Downloaded. Open the file in any browser to keep working.');
+}
+const showDl = on => { $('dl1').hidden = $('dl2').hidden = !on; };
+$('dl1').onclick = $('dl2').onclick = download;
+if (!framed) { showDl(true); $('pr').hidden = false; $('pr').onclick = () => window.print(); $('savenote').textContent = 'Your answers save automatically in this browser. Download again any time to keep a copy with your latest answers.'; }
+else window.claude?.use?.('downloads').then(d => { DL = d; showDl(!!d); if (d) $('savenote').textContent = 'Your answers save automatically in this browser. Download the workbook to keep a copy with your answers that opens in any browser and can be printed to PDF.'; }).catch(() => {});
+
+/* ---------- hero chart ---------- */
+const svg = $('chart');
+function drawChart() {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 380; if (W < 50) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const n = Math.max(22, Math.min(46, Math.round(W / 16))), cw = W / (n + 7);
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const sup = 0.30, res = 0.82, piv = Math.round(n * 0.62);
+  const path = i => i <= piv ? 0.72 - (0.72 - sup - 0.03) * (i / piv) ** 1.25 + Math.sin(i * 1.3) * 0.035 : sup + 0.05 + (0.70 - sup) * ((i - piv) / (n - piv)) ** 0.9 + Math.sin(i * 1.7) * 0.025;
+  const y = v => H * 0.92 - v * H * 0.84;
+  let c = [], prev = path(0);
+  for (let i = 0; i < n; i++) {
+    const cl = path(i + 1), o = prev; let hi = Math.max(o, cl) + rnd() * 0.035, lo = Math.min(o, cl) - rnd() * 0.035;
+    if (i === piv) lo = sup - 0.05;
+    c.push({o, cl, hi, lo}); prev = cl;
+  }
+  const entry = c[piv].cl, sl = sup - 0.075, tp = entry + 2 * (entry - sl), x0 = cw * 1.5;
+  const zone = (v, h, lab, col) => `<rect x="0" y="${y(v + h / 2)}" width="${W}" height="${y(v - h / 2) - y(v + h / 2)}" fill="${col}" opacity=".16"/><text x="12" y="${y(v + h / 2) - 8}" fill="${col}" font-size="13">${lab}</text>`;
+  const ex = x0 + piv * cw + cw / 2;
+  const lvl = (v, lab, col, dash) => `<line x1="${ex}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.5" ${dash ? 'stroke-dasharray="5 5"' : ''}/><text x="${W - 10}" y="${y(v) + 17}" text-anchor="end" fill="${col}" font-size="13" font-weight="600">${lab}</text>`;
+  svg.innerHTML = `<rect width="${W}" height="${H}" rx="16" fill="#22142a"/>`
+    + [0.2, 0.4, 0.6, 0.8].map(g => `<line x1="0" x2="${W}" y1="${H * g}" y2="${H * g}" stroke="#3a2843" stroke-width="1"/>`).join('')
+    + zone(res, 0.06, 'Resistance zone', '#8f7aa8') + zone(sup, 0.06, 'Support zone', '#ff8fa3')
+    + `<rect x="${ex}" y="${y(tp)}" width="${W - 8 - ex}" height="${y(entry) - y(tp)}" fill="#7fe0b0" opacity=".08"/><rect x="${ex}" y="${y(entry)}" width="${W - 8 - ex}" height="${y(sl) - y(entry)}" fill="#ff7a7a" opacity=".1"/>`
+    + lvl(tp, 'TP  1:2', '#7fe0b0', 1) + lvl(entry, 'Entry', '#fff') + lvl(sl, 'SL', '#ff7a7a', 1)
+    + c.map((k, i) => { const x = x0 + i * cw, up = k.cl >= k.o, col = up ? '#ffffff' : '#8f7aa8', top = y(Math.max(k.o, k.cl)), bh = Math.max(2, Math.abs(y(k.o) - y(k.cl)));
+        return `<line x1="${x + cw / 2}" x2="${x + cw / 2}" y1="${y(k.hi)}" y2="${y(k.lo)}" stroke="${col}" stroke-width="1.4"/><rect x="${x + cw * 0.18}" y="${top}" width="${cw * 0.64}" height="${bh}" rx="1.5" fill="${up ? col : '#1a0f1f'}" stroke="${col}" stroke-width="1.4"/>`; }).join('')
+    + `<circle cx="${ex}" cy="${y(c[piv].lo)}" r="16" fill="none" stroke="#ff8fa3" stroke-width="1.5"/><text x="${ex}" y="${y(c[piv].lo) + 34}" text-anchor="middle" fill="#ff8fa3" font-size="13">Rejection candle</text>`;
+}
+const ro = new ResizeObserver(drawChart); ro.observe(svg);
+}
+</script>
+</body>
+</html>

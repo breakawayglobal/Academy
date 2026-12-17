@@ -8,6 +8,8 @@
     { "source": "/events/:path*", "destination": "https://www.visamclub.com/class/:path*" },
     { "source": "/privacy-policy.html", "destination": "https://www.visamclub.com/privacy-policy.html" },
     { "source": "/assets/:path*", "destination": "https://www.visamclub.com/assets/:path*" },
+    { "source": "/workbook", "destination": "/workbook.html" },
+    { "source": "/workbook/", "destination": "/workbook.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
